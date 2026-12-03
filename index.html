@@ -40,7 +40,7 @@ nav.top a.l{font-size:14.5px;color:var(--ink2);white-space:nowrap}
 nav.top a.l:hover{color:var(--ape);text-decoration:none}
 
 .wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
-section.wrap{padding:64px 20px 8px}
+
 h2{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:-.015em}
 h3{font-size:20px;margin:34px 0 8px;letter-spacing:-.01em}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ape-2);margin-bottom:6px}
@@ -148,6 +148,61 @@ tr.ours td:first-child{color:var(--ape)}
 .bar.ours .nm,.bar.ours .v{color:var(--ape);font-weight:700}
 .bar .v{font-variant-numeric:tabular-nums;font-weight:600}
 
+
+/* section headers & bands */
+section.alt{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+section.wrap{padding:72px 20px 56px}
+section.cont{padding-top:8px}
+.sec-hd{display:flex;align-items:flex-start;gap:20px;margin-bottom:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.sec-num{flex:none;width:56px;height:56px;border-radius:14px;background:var(--ape);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.sec-tt .kicker{margin-bottom:2px}
+.sec-tt h2{margin:0;font-size:32px}
+.sec-sub{margin:4px 0 0;color:var(--ink2);font-size:17px}
+h3.sub-hd{font-size:23px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h3.sub-hd span{font-size:14px;font-weight:700;color:var(--ape);background:var(--ape-bg);border-radius:7px;padding:3px 8px}
+nav.top a.l b{color:var(--ape-2);font-weight:700;margin-right:3px}
+section.alt .card{background:#fff}
+section.alt .card.q{background:#fff}
+@media (max-width:820px){.sec-num{width:44px;height:44px;font-size:22px;border-radius:11px}.sec-tt h2{font-size:25px}.sec-hd{gap:14px}}
+
+
+/* qualitative player */
+.qx{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;margin-top:6px}
+.qplan{font-size:14px}
+.qp-hd{font-weight:700;margin-bottom:8px}
+.qp-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.qp-lb{font-size:12px;font-weight:700;color:var(--ape);margin-bottom:3px}
+.qp-tx{color:var(--ink2);line-height:1.45}
+.qp-st{list-style:none;margin:0;padding:0}
+.qp-st li{padding:6px 8px;border-radius:7px;margin:3px 0;color:var(--ink2);line-height:1.35;transition:background .2s}
+.qp-st li b{display:block;color:var(--ink);font-size:12.5px;letter-spacing:.02em}
+.qp-st li.on{background:var(--ape-bg);box-shadow:inset 3px 0 0 var(--ape)}
+.qp-st li.on b{color:var(--ape)}
+.qp-st li.bad{background:#fdeee6;box-shadow:inset 3px 0 0 var(--bad)}
+.qcams{position:absolute;left:0;right:0;top:8px;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
+.qcams span{justify-self:start;margin-left:8px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:5px}
+.qalarm{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#c2410c;color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.qread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.qt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column}
+.qt span{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.04em}
+.qt b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.qt.ape{background:var(--ape);border-color:var(--ape)}
+.qt.ape span{color:#cfe0f3}.qt.ape b{color:#fff}
+.qt b.flash{color:var(--bad)}
+.qev{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;min-height:68px;font-size:14.5px;color:var(--ink2)}
+.qev b{color:var(--ink)}
+.qev-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ape);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.qchart{position:relative;height:210px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.qchart svg{position:absolute;inset:0;width:100%;height:100%}
+.qlegend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-top:6px;align-items:center}
+.lg{display:inline-block;width:18px;height:0;border-top:3px solid var(--ape);vertical-align:middle;margin-right:5px}
+.lg.dash{border-top:3px dashed #7fa6cf}.lg.dot{border-top:3px dotted #2bb3e6}
+.qctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.qsteps{display:flex;gap:6px;margin-left:auto}
+.qsteps button{font:inherit;font-size:13px;font-weight:700;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.qsteps button.on{background:var(--ape);color:#fff;border-color:var(--ape)}
+@media (max-width:820px){.qx{grid-template-columns:1fr}.qread{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* bibtex */
 .bib{position:relative;background:#0f1720;color:#dfe7ef;border-radius:12px;padding:20px 22px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre}
 .copy{position:absolute;top:12px;right:12px;font:inherit;font-family:Inter,sans-serif;font-size:12.5px;background:#26313d;color:#dfe7ef;border:1px solid #3a4757;border-radius:7px;padding:4px 10px;cursor:pointer}
@@ -176,12 +231,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <nav class="top" aria-label="Sections">
   <div class="in">
     <a class="brand" href="#top">APE</a>
-    <a class="l" href="#overview">Overview</a>
-    <a class="l" href="#method">Method</a>
-    <a class="l" href="#recovery">Recovery</a>
-    <a class="l" href="#progress">Progress</a>
-    <a class="l" href="#offline-rl">Offline RL</a>
-    <a class="l" href="#real-robot">Real robot</a>
+    <a class="l" href="#overview"><b>1</b> Overview</a>
+    <a class="l" href="#method"><b>2</b> Method</a>
+    <a class="l" href="#recovery"><b>3</b> Failure Recovery</a>
+    <a class="l" href="#offline-rl"><b>4</b> Offline RL</a>
+    <a class="l" href="#progress"><b>5</b> Analysis</a>
+    <a class="l" href="#qualitative"><b>6</b> Qualitative</a>
     <a class="l" href="#bibtex">BibTeX</a>
   </div>
 </nav>
@@ -222,8 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <!-- ===================== OVERVIEW ===================== -->
 <section id="overview" class="wrap">
-  <div class="kicker">Overview</div>
-  <h2>Progress you can act on</h2>
+  <div class="sec-hd"><span class="sec-num">1</span><div class="sec-tt"><div class="kicker">Overview</div><h2>Progress you can act on</h2></div></div>
   <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing estimators judge progress from the overall look of the scene and reduce it to a single number. After an empty grasp, the arm still moves toward the goal, so the estimate keeps rising, and the number alone cannot tell the harness what went wrong.</p>
 
   <figure>
@@ -240,9 +294,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </section>
 
 <!-- ===================== METHOD ===================== -->
-<section id="method" class="wrap">
-  <div class="kicker">Method</div>
-  <h2>Three perspectives, one consistent state</h2>
+<section id="method" class="wrap alt">
+  <div class="sec-hd"><span class="sec-num">2</span><div class="sec-tt"><div class="kicker">Method</div><h2>Agentic Progress Estimation</h2><p class="sec-sub">Three perspectives, one consistent state</p></div></div>
   <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE verifies these effects from multiple specialized perspectives, and any deviation from the expected effect becomes the diagnosis.</p>
 
   <div class="split" style="margin-top:20px">
@@ -261,16 +314,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </figure>
   </div>
 
-  <figure class="framed">
-    <img class="zoom" src="assets/img/fusion_fig.webp" alt="Coordinated progress fusion for one subtask" loading="lazy">
-    <figcaption><b>Coordinated progress fusion for one subtask.</b> (a) Each object state reported by OCT maps to a feasible progress interval; the goal interval is reached only through separately verified completion. (b) Ego-Centric Verification keeps the interval if engagement is confirmed; otherwise a reported movement is not supported, and the lower bound is relaxed to 0. (c) GCT's continuous estimate is clipped into the resulting interval.</figcaption>
-  </figure>
 </section>
 
 <!-- ===================== FAILURE DETECTION & RECOVERY ===================== -->
 <section id="recovery" class="wrap">
-  <div class="kicker">Application 1 · Failure detection &amp; recovery</div>
-  <h2>Catch the failure, name it, and resume</h2>
+  <div class="sec-hd"><span class="sec-num">3</span><div class="sec-tt"><div class="kicker">Application 1</div><h2>Failure Detection &amp; Recovery</h2><p class="sec-sub">Catch the failure, name it, and resume</p></div></div>
   <p class="lead">The evidence gathered for progress estimation doubles as failure evidence. APE raises an alarm when Ego-Centric Verification reports a lost grasp, when the fingers close on nothing, or when progress sharply regresses. The diagnosis then selects a rule-based recovery skill, after which control returns to the frozen policy.</p>
 
   <figure class="framed">
@@ -278,13 +326,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <figcaption><b>Failure evidence collected during progress estimation.</b> <i>Left:</i> the fingers close with no object between them (empty grasp). <i>Middle:</i> Ego-Centric Verification flips from HOLDING to NOT HOLDING as the object slips. <i>Right:</i> estimated progress drops sharply when the object falls back onto the counter.</figcaption>
   </figure>
 
-  <h3>GR00T N1.5 alone vs. GR00T N1.5 + APE</h3>
+  <h3 class="sub-hd" style="margin-top:36px"><span>3.1</span> GR00T N1.5 alone vs. GR00T N1.5 + APE</h3>
   <p style="font-size:15.5px;color:var(--ink2)">Same scene, same policy seed. Both branches start from the same stuck point; on the right, APE detects the failure, diagnoses it, and triggers recovery. Each panel shows the right exocentric camera and the wrist camera. RoboCasa365 <code>PickPlaceCounterToCabinet</code>.</p>
   <div class="tabs" role="tablist" id="recTabs"></div>
   <div class="vbox"><video id="recVid" muted playsinline loop autoplay preload="metadata"></video></div>
   <div class="vmeta"><span id="recInfo"></span><span style="margin-left:auto"><button class="ctl" data-rate="recVid">Speed 1×</button> <button class="ctl" data-restart="recVid">Restart</button></span></div>
 
-  <h3>Results on RoboCasa365</h3>
+  <h3 class="sub-hd" style="margin-top:40px"><span>3.2</span> Results on RoboCasa365</h3>
   <div class="two">
     <div>
       <div class="tw"><table>
@@ -333,10 +381,76 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </figure>
 </section>
 
+<!-- ===================== OFFLINE RL ===================== -->
+<section id="offline-rl" class="wrap alt">
+  <div class="sec-hd"><span class="sec-num">4</span><div class="sec-tt"><div class="kicker">Application 2</div><h2>Offline Reinforcement Learning</h2><p class="sec-sub">Progress as a free value function, in simulation and on a real robot</p></div></div>
+  <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). Taking APE's task progress as the value, the advantage of a chunk is simply the progress it achieves, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We fine-tune GR00T N1.5 on its own rollouts with reward-aligned behavior cloning (RA-BC) weights, so productive chunks count more and harmful ones are dropped.</p>
+
+  <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Results in simulation and on a real robot</h3>
+  <div class="two" style="align-items:start">
+    <div class="bars" data-bars data-cap="80">
+      <div class="bar-g"><div class="gt">Simulation · RoboCasa365 PnP (200 scenes)</div>
+        <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="50.5"></span></span><span class="v">50.5</span></div>
+        <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="59.5"></span></span><span class="v">59.5</span></div>
+        <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="63.5"></span></span><span class="v">63.5</span></div>
+        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="69.0"></span></span><span class="v">69.0</span></div>
+      </div>
+      <div class="bar-g"><div class="gt">Real robot · Franka, avg. of doll &amp; box (30 trials each)</div>
+        <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="25.0"></span></span><span class="v">25.0</span></div>
+        <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="26.7"></span></span><span class="v">26.7</span></div>
+        <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="23.3"></span></span><span class="v">23.3</span></div>
+        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="40.0"></span></span><span class="v">40.0</span></div>
+      </div>
+      <p class="tcap">Success rate (%). Robometer-4B is trained on large-scale robot trajectories; APE uses no robot progress data at all.</p>
+    </div>
+    <div>
+      <div class="tw"><table>
+        <thead>
+          <tr><th rowspan="2">Task</th><th rowspan="2">Base</th><th rowspan="2">BC</th><th colspan="2">RA-BC w/</th></tr>
+          <tr><th>Robometer</th><th>APE</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Simulation</td></tr>
+          <tr><td>PnP</td><td>50.5</td><td>59.5</td><td class="second">63.5</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">69.0</td></tr>
+          <tr class="grp"><td colspan="5">Real robot</td></tr>
+          <tr><td>Doll</td><td class="second">13.3</td><td class="second">13.3</td><td>10.0</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">30.0</td></tr>
+          <tr><td>Box</td><td>36.7</td><td class="second">40.0</td><td>36.7</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">50.0</td></tr>
+          <tr><td><b>Avg.</b></td><td>25.0</td><td class="second">26.7</td><td>23.3</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">40.0</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tcap"><b>Offline RL with GR00T N1.5.</b> All conditions use the same rollouts and training configuration and differ only in per-chunk sample weights.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REAL ROBOT ===================== -->
+<section id="real-robot" class="wrap cont alt">
+  <h3 class="sub-hd"><span>4.2</span> Real-robot rollouts</h3>
+  <p class="lead">A Franka Emika Panda with a Robotiq 2F-85 gripper, observed by two fixed exocentric ZED cameras and one wrist-mounted ZED camera. Task: <i>"Pick up the doll / black box and place it in the white basket."</i></p>
+
+
+  <div style="margin-top:18px">
+    <span class="seg-lbl">Policy</span>
+    <div class="seg" id="segMethod" role="group" aria-label="Policy">
+      <button data-v="rabc-ours" aria-pressed="true">RA-BC w/ APE (Ours)</button>
+      <button data-v="rabc-robometer" aria-pressed="false">RA-BC w/ Robometer</button>
+      <button data-v="bc" aria-pressed="false">BC</button>
+    </div>
+    <br>
+    <span class="seg-lbl">Object</span>
+    <div class="seg" id="segTask" role="group" aria-label="Object">
+      <button data-v="doll" aria-pressed="true">Doll</button>
+      <button data-v="box" aria-pressed="false">Box</button>
+    </div>
+    <button class="ctl" id="realRestart" style="vertical-align:top;margin-top:4px">Restart all</button>
+  </div>
+  <div class="realgrid" id="realGrid" style="margin-top:12px"></div>
+    <p class="tcap" style="margin-top:10px">Each clip: exocentric 1 | exocentric 2 | wrist, real time (10 fps). These are sample episodes (two successes and two failures per policy and object), not a ranking; success rates over 30 trials per object are in the table above.</p>
+</section>
+
 <!-- ===================== PROGRESS ===================== -->
 <section id="progress" class="wrap">
-  <div class="kicker">Analysis · Progress estimation</div>
-  <h2>Progress that tracks the ground truth</h2>
+  <div class="sec-hd"><span class="sec-num">5</span><div class="sec-tt"><div class="kicker">Analysis</div><h2>Progress Estimation Accuracy</h2><p class="sec-sub">Progress that tracks the ground truth</p></div></div>
   <p class="lead">APE estimates progress causally, from the frames seen so far. It stays close to simulator ground truth, while a single-VLM judge oscillates or collapses after the object is placed.</p>
 
   <div class="tabs" role="tablist" id="progTabs"></div>
@@ -382,92 +496,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
-<!-- ===================== OFFLINE RL ===================== -->
-<section id="offline-rl" class="wrap">
-  <div class="kicker">Application 2 · Offline reinforcement learning</div>
-  <h2>Progress as a free value function</h2>
-  <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). Taking APE's task progress as the value, the advantage of a chunk is simply the progress it achieves, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We fine-tune GR00T N1.5 on its own rollouts with reward-aligned behavior cloning (RA-BC) weights, so productive chunks count more and harmful ones are dropped.</p>
-
-  <div class="two" style="align-items:start">
-    <div class="bars" data-bars data-cap="80">
-      <div class="bar-g"><div class="gt">Simulation · RoboCasa365 PnP (200 scenes)</div>
-        <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="50.5"></span></span><span class="v">50.5</span></div>
-        <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="59.5"></span></span><span class="v">59.5</span></div>
-        <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="63.5"></span></span><span class="v">63.5</span></div>
-        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="69.0"></span></span><span class="v">69.0</span></div>
-      </div>
-      <div class="bar-g"><div class="gt">Real robot · Franka, avg. of doll &amp; box (30 trials each)</div>
-        <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="25.0"></span></span><span class="v">25.0</span></div>
-        <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="26.7"></span></span><span class="v">26.7</span></div>
-        <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="23.3"></span></span><span class="v">23.3</span></div>
-        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="40.0"></span></span><span class="v">40.0</span></div>
-      </div>
-      <p class="tcap">Success rate (%). Robometer-4B is trained on large-scale robot trajectories; APE uses no robot progress data at all.</p>
-    </div>
-    <div>
-      <div class="tw"><table>
-        <thead>
-          <tr><th rowspan="2">Task</th><th rowspan="2">Base</th><th rowspan="2">BC</th><th colspan="2">RA-BC w/</th></tr>
-          <tr><th>Robometer</th><th>APE</th></tr>
-        </thead>
-        <tbody>
-          <tr class="grp"><td colspan="5">Simulation</td></tr>
-          <tr><td>PnP</td><td>50.5</td><td>59.5</td><td class="second">63.5</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">69.0</td></tr>
-          <tr class="grp"><td colspan="5">Real robot</td></tr>
-          <tr><td>Doll</td><td class="second">13.3</td><td class="second">13.3</td><td>10.0</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">30.0</td></tr>
-          <tr><td>Box</td><td>36.7</td><td class="second">40.0</td><td>36.7</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">50.0</td></tr>
-          <tr><td><b>Avg.</b></td><td>25.0</td><td class="second">26.7</td><td>23.3</td><td class="best" style="background:var(--ape-bg);color:var(--ape)">40.0</td></tr>
-        </tbody>
-      </table></div>
-      <p class="tcap"><b>Offline RL with GR00T N1.5.</b> All conditions use the same rollouts and training configuration and differ only in per-chunk sample weights.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== REAL ROBOT ===================== -->
-<section id="real-robot" class="wrap">
-  <div class="kicker">Real robot</div>
-  <h2>Real-world rollouts</h2>
-  <p class="lead">A Franka Emika Panda with a Robotiq 2F-85 gripper, observed by two fixed exocentric ZED cameras and one wrist-mounted ZED camera. Task: <i>"Pick up the doll / black box and place it in the white basket."</i></p>
-
-  <figure class="framed" style="max-width:720px;margin:20px auto">
-    <img class="zoom" src="assets/img/real-setup.webp" alt="Real-robot setup: left, right, and wrist views for doll and box" loading="lazy">
-    <figcaption><b>Setup.</b> Left / right exocentric views and the wrist view for the two target objects.</figcaption>
-  </figure>
-
-  <div style="margin-top:18px">
-    <span class="seg-lbl">Policy</span>
-    <div class="seg" id="segMethod" role="group" aria-label="Policy">
-      <button data-v="rabc-ours" aria-pressed="true">RA-BC w/ APE (Ours)</button>
-      <button data-v="rabc-robometer" aria-pressed="false">RA-BC w/ Robometer</button>
-      <button data-v="bc" aria-pressed="false">BC</button>
-    </div>
-    <br>
-    <span class="seg-lbl">Object</span>
-    <div class="seg" id="segTask" role="group" aria-label="Object">
-      <button data-v="doll" aria-pressed="true">Doll</button>
-      <button data-v="box" aria-pressed="false">Box</button>
-    </div>
-    <button class="ctl" id="realRestart" style="vertical-align:top;margin-top:4px">Restart all</button>
-  </div>
-  <div class="realgrid" id="realGrid" style="margin-top:12px"></div>
-    <p class="tcap" style="margin-top:10px">Each clip: exocentric 1 | exocentric 2 | wrist, real time (10 fps). These are sample episodes (two successes and two failures per policy and object), not a ranking; success rates over 30 trials per object are in the table above.</p>
-</section>
-
 <!-- ===================== QUALITATIVE ===================== -->
-<section id="qualitative" class="wrap">
-  <div class="kicker">Qualitative</div>
-  <h2>How the agents correct each other</h2>
-  <figure>
-    <img class="zoom" src="assets/img/e2e_two_examples.webp" alt="Two qualitative examples of agent coordination in APE" loading="lazy" style="max-width:860px;margin:0 auto">
-    <figcaption style="max-width:860px;margin:10px auto 0"><b>Agent coordination on two GR00T N1.5 rollouts.</b> (a) GCT overestimates progress while the jug is occluded; OCT corrects it once the jug is visible again, and APE raises a grasp-failure alarm after Ego-Centric Verification reports an empty gripper. (b) OCT reports NEAR while the bottle is still on the counter; Ego-Centric Verification reports the gripper is not holding it, so APE does not apply the NEAR lower bound and the fused estimate follows GCT. Both panels use a nonuniform time axis.</figcaption>
-  </figure>
+<section id="qualitative" class="wrap alt">
+  <div class="sec-hd"><span class="sec-num">6</span><div class="sec-tt"><div class="kicker">Qualitative</div><h2>Qualitative Examples</h2><p class="sec-sub">How the agents correct each other</p></div></div>
+  <p class="lead">Two GR00T N1.5 rollouts on the pick-and-place task, replayed with what each agent reported at that moment (values from the rollouts' agent logs). The curves are drawn causally as the video plays; click a numbered step to jump to it.</p>
+  <div class="tabs" role="tablist" id="qTabs"></div>
+  <div class="qx">
+    <aside class="qplan">
+      <div class="qp-hd">Pre-execution planning</div>
+      <div class="qp-box"><div class="qp-lb">Instruction</div><div id="qIns" class="qp-tx"></div></div>
+      <div class="qp-box"><div class="qp-lb">Task decomposition</div><div id="qSub" class="qp-tx"></div></div>
+      <div class="qp-box"><div class="qp-lb">Expected object states</div><ul id="qStates" class="qp-st"></ul></div>
+    </aside>
+    <div class="qmain">
+      <div class="vbox"><video id="qVid" muted playsinline preload="auto"></video>
+        <div class="qcams"><span>right exocentric</span><span>wrist</span></div>
+        <div id="qAlarm" class="qalarm" hidden></div>
+      </div>
+      <div class="qread">
+        <div class="qt"><span>GCT</span><b id="rG">–</b></div>
+        <div class="qt"><span>OCT</span><b id="rO">–</b></div>
+        <div class="qt"><span>Ego</span><b id="rE">–</b></div>
+        <div class="qt ape"><span>APE</span><b id="rA">–</b></div>
+      </div>
+      <div class="qev"><span id="qEvN" class="qev-n">·</span><div><b id="qEvT"></b><div id="qEvD"></div></div></div>
+      <div class="qchart"><svg id="qSvg" role="img" aria-label="Progress over time"></svg></div>
+      <div class="qlegend"><span><i class="lg ape"></i>APE</span><span><i class="lg dash"></i>GCT alone</span><span><i class="lg dot"></i>OCT alone</span><span class="muted" style="margin-left:auto" id="qClock"></span></div>
+      <div class="qctl">
+        <button class="ctl" id="qPlay">Pause</button>
+        <button class="ctl" id="qRate">Speed 0.5×</button>
+        <button class="ctl" id="qRestart">Restart</button>
+        <span id="qSteps" class="qsteps"></span>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ===================== BIBTEX ===================== -->
 <section id="bibtex" class="wrap">
-  <div class="kicker">Citation</div>
-  <h2>BibTeX</h2>
+  <div class="sec-hd"><div class="sec-tt"><div class="kicker">Citation</div><h2>BibTeX</h2></div></div>
 <div class="bib" id="bibText"><button class="copy" id="copyBib">Copy</button>@article{lee2026ape,
   title   = {Agentic Progress Estimation for Robotic Tasks},
   author  = {Lee, Minha and Lee, Jonghoon and Jeon, Byungwoo and Park, Seong Hyeon and Shin, Jinwoo},
@@ -558,6 +625,111 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   }
   seg('segMethod','m'); seg('segTask','t'); renderReal();
   $('#realRestart').addEventListener('click', () => $$('video', grid).forEach(v => { v.currentTime = 0; v.play(); }));
+
+
+  // ---------- qualitative synced player ----------
+  // Values: figure_data/pptx_values.json (chart series, column badges) and signals*.json (OCT bands, Ego queries) of each rollout.
+  const OCTN = {0:'Hidden',1:'START',2:'CHANGING',3:'NEAR',4:'GOAL'};
+  const QX = [
+    { id:'a', tab:'(a) Blender jug', src:'assets/video/qual/a_blender_jug.mp4', t0:6.0, t1:13.0,
+      ins:'"Pick the blender jug from the counter and place it in the cabinet."',
+      sub:'1 subtask: "Place the blender jug from the counter into the cabinet."',
+      states:[['START · 0','Jug on the counter at its original spot?'],['CHANGING','Jug off its spot, lifted or carried?'],['NEAR','Jug at cabinet opening, still carried?'],['GOAL · 100','Jug resting inside the cabinet?']],
+      ape:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,46],[12.5,46],[13,0]],
+      gct:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,60],[12.5,60],[13,65]],
+      octA:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,46],[12.5,46],[13,0]],
+      octF:[[8,1],[16,1],[24,1],[32,1],[40,1],[48,1],[56,1],[64,1],[72,1],[80,1],[88,1],[96,1],[104,1],[112,1],[120,1],[128,1],[136,1],[144,1],[152,1],[160,1],[168,0],[176,0],[184,0],[192,0],[200,0],[208,0],[216,0],[224,0],[232,1],[240,1],[248,1],[256,1],[264,0]],
+      egoF:[[10,false],[14,false],[180,false],[184,false],[253,false],[257,false]],
+      gt:{t:12.4, label:'GT failure'},
+      alarm:{t:13.0, text:'Failure detected (+0.6 s) · Why: empty grasp · Where: regrasp'},
+      steps:[
+        [8.0,'Approach','The gripper approaches the jug. GCT, the OCT interval and APE all read 25%.'],
+        [11.5,'GCT overestimates','The jug is hidden from the OCT camera. GCT keeps rising (55%) as if the jug were being carried.'],
+        [12.0,'OCT corrects','The jug is visible again and OCT reports START, so APE clips GCT\'s 60% to the START upper bound: 46%.'],
+        [13.0,'Failure detected','Ego-Centric Verification reports an empty gripper. APE raises a grasp-failure alarm 0.6 s after the GT failure (12.4 s) and resets progress to 0%, while GCT alone still reads 65%.']
+      ]},
+    { id:'b', tab:'(b) Bottled water', src:'assets/video/qual/b_bottled_water.mp4', t0:0, t1:3.0, nearFalse:true,
+      ins:'"Pick the bottled water from the counter and place it in the cabinet."',
+      sub:'1 subtask: "Place the bottled water from the counter in the cabinet below."',
+      states:[['START · 0','Bottle on the counter at its original spot?'],['CHANGING','Bottle off its spot, lifted or carried?'],['NEAR','Bottle near the cabinet opening, off its spot?'],['GOAL · 100','Bottle resting inside the cabinet?']],
+      ape:[[0,0],[0.5,5],[1,10],[1.5,20],[2,30],[2.5,35],[3,40]],
+      gct:[[0,0],[0.5,5],[1,10],[1.5,20],[2,30],[2.5,35],[3,40]],
+      octA:[[0,0],[0.5,5],[1,69],[1.5,69],[2,69],[2.5,69],[3,69.9]],
+      octF:[[0,-1],[10,1],[20,3],[30,3],[40,3],[50,3],[60,3]],
+      egoF:[[10,false],[14,false],[16,false],[20,false],[24,false],[28,false],[32,false],[36,false],[50,null],[58,false],[62,false]],
+      steps:[
+        [0.5,'Approach','The gripper moves toward the bottle. All agents agree: 5%.'],
+        [1.0,'OCT error','OCT wrongly reports NEAR while the bottle is still on the counter. Clipping into the NEAR interval alone would jump to 69%.'],
+        [2.0,'Bound relaxed','Ego-Centric Verification reports the gripper is not holding the bottle, so APE relaxes the NEAR lower bound and follows GCT (30%).'],
+        [3.0,'Gripper at the bottle','The gripper only now reaches the bottle. APE reads 40%, while OCT alone would read 70%.']
+      ]}
+  ];
+  const qv = $('#qVid'), svg = $('#qSvg');
+  let cur = null, lastStep = -2;
+  const interp = (pts, t) => { if (t <= pts[0][0]) return pts[0][1]; for (let i=1;i<pts.length;i++){ if (t <= pts[i][0]){ const [a,va]=pts[i-1],[b,vb]=pts[i]; return va + (vb-va)*(t-a)/(b-a);} } return pts[pts.length-1][1]; };
+  const stepVal = (arr, t) => { let v = arr[0][1]; for (const [k,x] of arr) if (t >= k) v = x; return v; };
+  function qSelect(i){
+    cur = QX[i]; lastStep = -2;
+    $$('.tab', $('#qTabs')).forEach((b,j) => b.setAttribute('aria-selected', i===j ? 'true':'false'));
+    $('#qIns').textContent = cur.ins; $('#qSub').textContent = cur.sub;
+    $('#qStates').innerHTML = cur.states.map(s => '<li><b>'+s[0]+'</b>'+s[1]+'</li>').join('');
+    $('#qSteps').innerHTML = cur.steps.map((s,k) => '<button data-k="'+k+'" title="'+s[1]+'">'+(k+1)+'</button>').join('');
+    $$('#qSteps button').forEach(b => b.addEventListener('click', () => { qv.pause(); qv.currentTime = Math.min(qv.duration||99, cur.steps[+b.dataset.k][0] - cur.t0 + 0.02); }));
+    qv.src = cur.src; qv.load();
+    qv.addEventListener('loadedmetadata', () => { qv.playbackRate = qRate; const p=qv.play(); if(p) p.catch(()=>{}); }, {once:true});
+  }
+  QX.forEach((x,i) => { const b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.textContent=x.tab; b.addEventListener('click',()=>qSelect(i)); $('#qTabs').appendChild(b); });
+  let qRate = 0.5;
+  $('#qRate').addEventListener('click', () => { const r=[0.5,1,0.25]; qRate = r[(r.indexOf(qRate)+1)%r.length]; qv.playbackRate=qRate; $('#qRate').textContent='Speed '+qRate+'×'; });
+  $('#qPlay').addEventListener('click', () => { if (qv.paused) qv.play(); else qv.pause(); });
+  qv.addEventListener('play', () => $('#qPlay').textContent='Pause'); qv.addEventListener('pause', () => $('#qPlay').textContent='Play');
+  $('#qRestart').addEventListener('click', () => { qv.currentTime = 0; qv.play(); });
+  qv.addEventListener('ended', () => setTimeout(() => { qv.currentTime = 0; qv.play(); }, 1600));
+
+  function draw(){
+    if (!cur) return;
+    const t = cur.t0 + (qv.currentTime || 0);
+    const W = svg.clientWidth, H = svg.clientHeight, L = 40, R = 14, T = 12, B = 26;
+    const X = v => L + (v - cur.t0) / (cur.t1 - cur.t0) * (W - L - R), Y = v => T + (100 - v) / 100 * (H - T - B);
+    const path = (pts, upto) => { const out=[]; for (const [a,v] of pts){ if (a > upto) { out.push([upto, interp(pts, upto)]); break; } out.push([a,v]); } return out.filter(p=>p[0]>=cur.t0-1e-6).map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(''); };
+    let g = '';
+    [0,25,50,75,100].forEach(v => g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eef1f5"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" fill="#7a8592" text-anchor="end">'+v+'</text>');
+    cur.steps.forEach((s,k) => g += '<text x="'+X(s[0])+'" y="'+(H-8)+'" font-size="11" fill="#7a8592" text-anchor="middle">'+s[0].toFixed(1)+'s</text>');
+    if (cur.gt && t >= cur.gt.t) g += '<line x1="'+X(cur.gt.t)+'" x2="'+X(cur.gt.t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#9aa6b3" stroke-dasharray="3 3"/><text x="'+(X(cur.gt.t)-4)+'" y="'+(T+12)+'" font-size="11" fill="#7a8592" text-anchor="end">'+cur.gt.label+'</text>';
+    g += '<path d="'+path(cur.gct, t)+'" fill="none" stroke="#7fa6cf" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>';
+    g += '<path d="'+path(cur.octA, t)+'" fill="none" stroke="#2bb3e6" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>';
+    g += '<path d="'+path(cur.ape, t)+'" fill="none" stroke="#2c5a8c" stroke-width="3" stroke-linejoin="round"/>';
+    cur.steps.forEach((s,k) => { if (t >= s[0]) { const x=X(s[0]), y=Y(interp(cur.ape, s[0])); g += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#1f3d61"/><text x="'+x+'" y="'+(y+4)+'" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">'+(k+1)+'</text>'; } });
+    g += '<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#16202c" stroke-opacity=".35"/>';
+    svg.innerHTML = g;
+
+    // readouts
+    const f = Math.round(t*20);
+    const ape = interp(cur.ape, t), gct = interp(cur.gct, t);
+    let ob = null; for (const [k,v] of cur.octF) if (k <= f) ob = v;
+    const oct = (ob===null || ob<0) ? '–' : (cur.nearFalse && ob===3 ? 'NEAR (false)' : OCTN[ob]);
+    let eg = null; for (const [k,v] of cur.egoF) if (k <= f) eg = [k,v];
+    const ego = (eg && f - eg[0] <= 10 && eg[1] !== null) ? (eg[1] ? 'Holding' : 'Not holding') : '–';
+    $('#rG').textContent = Math.round(gct)+'%'; $('#rA').textContent = Math.round(ape)+'%';
+    $('#rO').textContent = oct; $('#rO').classList.toggle('flash', /false|Hidden/.test(oct));
+    $('#rE').textContent = ego; $('#rE').classList.toggle('flash', ego==='Not holding');
+    const oi = (ob>=1 && ob<=4) ? ob-1 : -1;
+    $$('#qStates li').forEach((li,k) => { const bad = !!cur.nearFalse && k===2 && oi===2; li.classList.toggle('bad', bad); li.classList.toggle('on', oi===k && !bad); });
+    $('#qClock').textContent = 't = ' + t.toFixed(1) + ' s';
+    // event
+    let si = -1; cur.steps.forEach((s,k) => { if (t >= s[0]) si = k; });
+    if (si !== lastStep){
+      lastStep = si;
+      $('#qEvN').textContent = si < 0 ? '·' : (si+1);
+      $('#qEvT').textContent = si < 0 ? 'Rollout starts' : cur.steps[si][1];
+      $('#qEvD').textContent = si < 0 ? 'Watch the agents\' reports and the fused progress update as the robot moves.' : cur.steps[si][2];
+      $$('#qSteps button').forEach((b,k) => b.classList.toggle('on', k===si));
+    }
+    const al = $('#qAlarm');
+    if (cur.alarm && t >= cur.alarm.t){ al.hidden = false; al.textContent = '⚠ ' + cur.alarm.text; } else al.hidden = true;
+  }
+  (function loop(){ draw(); requestAnimationFrame(loop); })();
+  qSelect(0);
 
   // ---------- speed / restart controls ----------
   $$('[data-rate]').forEach(b => b.addEventListener('click', () => {
