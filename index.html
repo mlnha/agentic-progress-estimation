@@ -239,6 +239,7 @@ html,html *{cursor:url("assets/img/cursor.png") 4 4,auto!important;cursor:-webki
 @media (max-width:820px){.sk-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-info{border-radius:18px;flex-direction:column;gap:2px;text-align:center}}
 @media (prefers-reduced-motion:reduce){.sk-g,.sk-b svg{animation:none}}
 
+
 /* bibtex */
 .bib{position:relative;background:#0f1720;color:#dfe7ef;border-radius:12px;padding:20px 22px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre}
 .copy{position:absolute;top:12px;right:12px;font:inherit;font-family:Inter,sans-serif;font-size:12.5px;background:#26313d;color:#dfe7ef;border:1px solid #3a4757;border-radius:7px;padding:4px 10px;cursor:pointer}
@@ -812,6 +813,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   $$('#skl [data-k]').forEach(b => b.addEventListener('click', () => skSel(b.dataset.k)));
   skSel('in');
 
+
+
   // ---------- speed / restart controls ----------
   $$('[data-rate]').forEach(b => b.addEventListener('click', () => {
     const v = document.getElementById(b.dataset.rate);
@@ -858,7 +861,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   // ---------- lightbox ----------
   const lb = $('#lb');
-  $$('img.zoom').forEach(img => img.addEventListener('click', () => { $('img', lb).src = img.src; $('img', lb).alt = img.alt; lb.classList.add('on'); }));
+  function lbOpen(img){ $('img', lb).src = img.src; $('img', lb).alt = img.alt; lb.classList.add('on'); }
+  $$('img.zoom').forEach(img => img.addEventListener('click', () => lbOpen(img)));
   lb.addEventListener('click', () => lb.classList.remove('on'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 })();
