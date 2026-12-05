@@ -355,6 +355,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sec-hd"><span class="sec-num">1</span><div class="sec-tt"><div class="kicker">Overview</div><h2>Progress that says when, why, and where</h2></div></div>
   <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing estimators judge progress from the overall look of the scene and reduce it to a single number. After an empty grasp, the arm still moves toward the goal, so the estimate keeps rising, and the number alone cannot tell the harness what went wrong.</p>
 
+  <figure class="ovv">
+    <div class="vbox" style="background:#fff;border:1px solid var(--line)"><video id="ovVid" src="assets/video/overview.mp4" poster="assets/poster/overview.jpg" muted playsinline loop autoplay controls preload="metadata"></video></div>
+    <figcaption><b>Overview video</b> (67 s, no audio). The problem, how APE works, and its two applications: failure recovery and offline reinforcement learning.</figcaption>
+  </figure>
+
   <figure>
     <img class="zoom" src="assets/img/teaser.webp" alt="Overview of APE: task decomposition, three tracking agents, coordinated fusion into a structured progress state, and two applications (failure detection and recovery; offline reinforcement learning)." loading="eager">
     <figcaption><b>Overview of APE and its use.</b> (a) Specialized agents track gripper motion, object states, and physical contact, and their evidence is fused into a structured progress state. (b) This state enables failure detection, recovery, and offline reinforcement learning.</figcaption>
