@@ -360,10 +360,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <figcaption><b>Overview video</b> (67 s, no audio). The problem, how APE works, and its two applications: failure recovery and offline reinforcement learning.</figcaption>
   </figure>
 
-  <figure>
-    <img class="zoom" src="assets/img/teaser.webp" alt="Overview of APE: task decomposition, three tracking agents, coordinated fusion into a structured progress state, and two applications (failure detection and recovery; offline reinforcement learning)." loading="eager">
-    <figcaption><b>Overview of APE and its use.</b> (a) Specialized agents track gripper motion, object states, and physical contact, and their evidence is fused into a structured progress state. (b) This state enables failure detection, recovery, and offline reinforcement learning.</figcaption>
-  </figure>
 
   <div class="grid3">
     <div class="card q"><div class="n">τ<sub>t</sub></div><h4><span>When</span> did it fail?</h4><p>The failure timing, raised as an alarm the moment the expected physical effect stops appearing.</p></div>
@@ -496,7 +492,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </div>
 
-  <h3 class="sub-hd" style="margin-top:48px"><span>3.4</span> GR00T N1.5 alone vs. GR00T N1.5 + APE</h3>
+  <h3 class="sub-hd" style="margin-top:48px"><span>3.4</span> GR00T N1.5 alone vs. APE</h3>
   <p style="font-size:15.5px;color:var(--ink2)">Same scene, same policy seed. Both branches start from the same stuck point; on the right, APE detects the failure, diagnoses it, and triggers recovery. Each panel shows the right exocentric camera and the wrist camera. RoboCasa365 <code>PickPlaceCounterToCabinet</code>.</p>
   <div class="tabs" role="tablist" id="recTabs"></div>
   <div class="vbox"><video id="recVid" muted playsinline loop autoplay preload="metadata"></video></div>
@@ -710,7 +706,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   ].map(r => Object.assign(r, {poster:'assets/poster/rec_'+r.id+'.jpg'}));
   tabbedVideo($('#recTabs'), $('#recVid'), $('#recInfo'), rec,
     r => 'assets/video/recovery/'+r.id+'.mp4',
-    r => '<span class="pill bad">'+r.type+'</span> &nbsp;Left: GR00T N1.5 alone → <b style="color:var(--bad)">fail</b>. Right: + APE → <b style="color:var(--ok)">success</b>.');
+    r => '<span class="pill bad">'+r.type+'</span> &nbsp;Left: GR00T N1.5 alone → <b style="color:var(--bad)">fail</b>. Right: APE → <b style="color:var(--ok)">success</b>.');
 
   const prog = [
     {ep:'ep000025', label:'Saucepan lid', ours:5.5, judge:17.0},
