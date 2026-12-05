@@ -278,6 +278,40 @@ html,html *{cursor:url("assets/img/cursor.png") 4 4,auto!important;cursor:-webki
 @media (max-width:820px){.fd{grid-template-columns:1fr}.fd-pick{flex-direction:row;overflow-x:auto}.fd-b{grid-template-columns:44px auto;padding-right:12px;flex:none}.fd-b svg{width:44px;height:44px;padding:10px}.fd-br{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fd .draw{stroke-dashoffset:0}.fd .fade,.fd-alarm{opacity:1;transform:none}.fd.play .draw,.fd.play .fade,.fd.play .fd-alarm,.fd-b{animation:none}}
 
+/* method pipeline explorer */
+.pz{margin-top:22px}
+.pz-fig{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 4px 18px rgba(22,32,44,.05)}
+.pz-fig img{width:100%;display:block}
+.pz-h{position:absolute;border:0;background:transparent;border-radius:14px;padding:0;transition:box-shadow .25s,background .25s}
+.pz-h i{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--ape);color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(44,90,140,.18);animation:pzpulse 2.4s ease-in-out infinite}
+.pz-h:hover{background:rgba(44,90,140,.06);box-shadow:inset 0 0 0 2px rgba(44,90,140,.45)}
+.pz-h.on{background:rgba(44,90,140,.08);box-shadow:inset 0 0 0 3px var(--ape)}
+.pz-h.on i{animation:none;background:#1f3d61}
+.pz-fig.sel .pz-h:not(.on){background:rgba(255,255,255,.45)}
+.pz-hint{font-size:13.5px;color:var(--ink3);margin:8px 2px 0}
+.pz-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pz-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(22,32,44,.05);animation:skpop .35s ease}
+.pz-detail.noimg{grid-template-columns:1fr}
+.pz-www{display:none}
+.pz-detail.www{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+.pz-detail.www .pz-www{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pz-detail.www .pz-img{display:none}
+.ww-c{text-align:center}
+.ww-o{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;background:var(--ape-bg);border:3px solid var(--ape);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:wwpop .5s cubic-bezier(.3,1.5,.5,1) both}
+.ww-c:nth-child(2) .ww-o{animation-delay:.12s}.ww-c:nth-child(3) .ww-o{animation-delay:.24s}
+.ww-o b{font-size:21px;color:var(--ape)}
+.ww-o span{font-size:14px;color:var(--ink3);font-style:italic}
+.ww-c p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+@keyframes wwpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.pz-detail.noimg .pz-img{display:none}
+.pz-k{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ape-2)}
+.pz-txt h4{margin:4px 0 6px;font-size:20px}
+.pz-txt p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.6}
+.pz-img img{width:100%;border-radius:12px;border:1px solid var(--line)}
+@keyframes pzpulse{0%,100%{box-shadow:0 0 0 4px rgba(44,90,140,.18)}50%{box-shadow:0 0 0 8px rgba(44,90,140,.08)}}
+@media (max-width:820px){.pz-detail,.pz-detail.www{grid-template-columns:1fr}.pz-detail.www .pz-www{gap:8px}.ww-o{width:76px;height:76px}.ww-o b{font-size:16px}.ww-c p{font-size:12.5px}.pz-h i{width:18px;height:18px;font-size:10px;right:-3px;top:-3px}}
+@media (prefers-reduced-motion:reduce){.pz-h i,.pz-detail{animation:none}}
+
 /* bibtex */
 .bib{position:relative;background:#0f1720;color:#dfe7ef;border-radius:12px;padding:20px 22px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre}
 .copy{position:absolute;top:12px;right:12px;font:inherit;font-family:Inter,sans-serif;font-size:12.5px;background:#26313d;color:#dfe7ef;border:1px solid #3a4757;border-radius:7px;padding:4px 10px;cursor:pointer}
@@ -346,7 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="tldr" style="text-align:left">
     <b class="t">TL;DR</b>
-    <b>APE</b> estimates robot task progress by having three off-the-shelf VLM agents verify the <em>physical effects</em> of robot motion (gripper motion, object state, and contact) and fusing their evidence. Beyond a single scalar, it outputs a <b>structured progress state</b> that says <b>when</b> a failure happened, <b>why</b>, and <b>where</b> to resume. Without any training, it lifts GR00T N1.5 from 24.3% to 41.4% success on RoboCasa365 via failure recovery and, used as a value function for offline RL, from 25.0% to 40.0% on a real Franka robot.
+    <b>APE</b> is a training-free framework that estimates robotic task progress by coordinating three off-the-shelf VLM agents that track gripper motion, object states, and physical interactions. APE extends conventional scalar progress estimation to a <b>structured progress state</b> that identifies <b>when</b> a failure occurs, <b>why</b> it occurs, and <b>where</b> execution should resume. APE improves the success rate of GR00T N1.5 from 24.3% to 41.4% through failure recovery in RoboCasa365 and from 25.0% to 40.0% on a real Franka robot when used as a value function for offline reinforcement learning.
   </div>
 </header>
 
@@ -357,16 +391,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <figure class="ovv">
     <div class="vbox" style="background:#fff;border:1px solid var(--line)"><video id="ovVid" src="assets/video/overview.mp4" poster="assets/poster/overview.jpg" muted playsinline loop autoplay controls preload="metadata"></video></div>
-    <figcaption><b>Overview video</b> (67 s, no audio). The problem, how APE works, and its two applications: failure recovery and offline reinforcement learning.</figcaption>
+    <figcaption><b>Overview video.</b> The problem, how APE works, and its two applications: failure recovery and offline reinforcement learning.</figcaption>
   </figure>
 
 
-  <div class="grid3">
-    <div class="card q"><div class="n">τ<sub>t</sub></div><h4><span>When</span> did it fail?</h4><p>The failure timing, raised as an alarm the moment the expected physical effect stops appearing.</p></div>
-    <div class="card q"><div class="n">d<sub>t</sub></div><h4><span>Why</span> did it fail?</h4><p>The failure type, e.g. an empty grasp (never engaged) vs. a drop (engaged, then lost).</p></div>
-    <div class="card q"><div class="n">r<sub>t</sub></div><h4><span>Where</span> to resume?</h4><p>The re-entry point within the failed subtask, e.g. regrasp vs. re-approach the object.</p></div>
-  </div>
-  <p class="muted" style="font-size:15px">The structured progress state is <i>S<sub>t</sub></i> = (<b>p</b><sub>t</sub>, τ<sub>t</sub>, d<sub>t</sub>, r<sub>t</sub>), where <b>p</b><sub>t</sub> holds the 0–100 progress of each subtask.</p>
 </section>
 
 <!-- ===================== METHOD ===================== -->
@@ -374,22 +402,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sec-hd"><span class="sec-num">2</span><div class="sec-tt"><div class="kicker">Method</div><h2>Agentic Progress Estimation</h2><p class="sec-sub">Three perspectives, one consistent state</p></div></div>
   <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE verifies these effects from multiple specialized perspectives, and any deviation from the expected effect becomes the diagnosis.</p>
 
-  <div class="split" style="margin-top:20px">
-    <div>
-      <ol class="steps">
-        <li><b>Pre-execution planning.</b> From the instruction and the first frame, APE splits the task into subtasks, lists the expected object states of each (with the progress at which each is reached), and picks the best exocentric view for the gripper and for each target.</li>
-        <li><b>Gripper-Centric Tracking (GCT).</b> Follows the gripper's motion over time to estimate the active subtask and a continuous within-subtask progress.</li>
-        <li><b>Object-Centric Tracking (OCT).</b> Compares the initial and current frames and checks the expected states top-down (goal → initial). Because it does not rely on its past answers, it can catch regressions such as drops.</li>
-        <li><b>Ego-Centric Verification.</b> Invoked only when needed, checks from the wrist camera whether the gripper is actually holding the target.</li>
-        <li><b>Coordinated fusion.</b> OCT sets a feasible progress interval, Ego-Centric Verification refines it with engagement evidence, and GCT's estimate is clipped into it. Progress advances only as far as the observed effects support.</li>
-      </ol>
+  <div class="pz" id="pz">
+    <div class="pz-fig">
+      <img src="assets/img/pipeline_a.webp" alt="Overall pipeline of Agentic Progress Estimation (APE)">
+      <button class="pz-h" data-k="plan" style="left:1%;top:14%;width:18.3%;height:84.5%"><i>1</i></button>
+      <button class="pz-h" data-k="gct" style="left:22.9%;top:17.9%;width:16.9%;height:62.7%"><i>2</i></button>
+      <button class="pz-h" data-k="oct" style="left:40.6%;top:17.9%;width:19.1%;height:62.7%"><i>3</i></button>
+      <button class="pz-h" data-k="ego" style="left:60.3%;top:17.9%;width:15.9%;height:62.7%"><i>4</i></button>
+      <button class="pz-h" data-k="fus" style="left:22.7%;top:86.2%;width:53.7%;height:8.9%"><i>5</i></button>
+      <button class="pz-h" data-k="state" style="left:81.2%;top:14%;width:18.3%;height:84.5%"><i>6</i></button>
     </div>
-    <figure style="margin-top:0">
-      <img class="zoom" src="assets/img/method_fig.webp" alt="Multi-perspective tracking and fusion at one decision step" loading="lazy">
-      <figcaption><b>One decision step.</b> GCT gives 70%. OCT reports CHANGING, bounding progress to [46, 69]%. Ego-Centric Verification confirms the grasp, so the interval is kept. Fusion clips 70% → <b>69%</b>.</figcaption>
-    </figure>
+    <p class="pz-hint">Click a part of the pipeline to see what it does.</p>
+    <div class="pz-tabs" id="pzTabs"></div>
+    <div class="pz-detail" id="pzDetail">
+      <div class="pz-txt"><div class="pz-k" id="pzK"></div><h4 id="pzT"></h4><p id="pzD"></p></div>
+      <div class="pz-img" id="pzImgWrap"><img id="pzImg" alt=""></div>
+      <div class="pz-www" id="pzWww">
+        <div class="ww-c"><div class="ww-o"><b>When</b><span>τ<sub>t</sub></span></div><p>Failure timing, the moment the expected physical effect stops appearing.</p></div>
+        <div class="ww-c"><div class="ww-o"><b>Why</b><span>d<sub>t</sub></span></div><p>Failure type, e.g., an empty grasp (never engaged) vs. a drop (engaged, then lost).</p></div>
+        <div class="ww-c"><div class="ww-o"><b>Where</b><span>r<sub>t</sub></span></div><p>Re-entry point, e.g., regrasp vs. re-approach the object.</p></div>
+      </div>
+    </div>
   </div>
-
 </section>
 
 <!-- ===================== FAILURE DETECTION & RECOVERY ===================== -->
@@ -914,6 +948,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { const was = vis; vis = e.isIntersecting; if (vis && !was) show(cur); tick(); }), {threshold:.3}).observe(fd);
     else vis = true;
     show('gap'); tick();
+  }
+
+
+  // ---------- method pipeline explorer ----------
+  {
+    const PZ = [["plan", "Step 1", "Pre-execution planning", "From the instruction and the first frame, APE splits the task into subtasks, lists the expected object states of each (with the progress at which each is reached), and picks the best exocentric view for the gripper and for each target.", null], ["gct", "Step 2 · Agent", "Gripper-Centric Tracking (GCT)", "Follows the gripper's motion over time to estimate the active subtask and a continuous within-subtask progress.", "assets/img/agent_gct.webp"], ["oct", "Step 3 · Agent", "Object-Centric Tracking (OCT)", "Compares the initial and current frames and checks the expected states top-down (goal → initial). Because it does not rely on its past answers, it can catch regressions such as drops.", "assets/img/agent_oct.webp"], ["ego", "Step 4 · Agent", "Ego-Centric Verification", "Invoked only when needed, checks from the wrist camera whether the gripper is actually holding the target.", "assets/img/agent_ego.webp"], ["fus", "Step 5", "Coordinated progress fusion", "OCT sets a feasible progress interval, Ego-Centric Verification refines it with engagement evidence, and GCT's estimate is clipped into it. Progress advances only as far as the observed effects support.", "assets/img/fusion_step.webp"], ["state", "Output", "Structured progress state", "The fused evidence becomes the progress of each subtask (0–100), together with when, why, and where execution failed: <i>S<sub>t</sub></i> = (<b>p</b><sub>t</sub>, τ<sub>t</sub>, d<sub>t</sub>, r<sub>t</sub>).", null]];
+    const tabs = $('#pzTabs');
+    PZ.forEach(it => { const b=document.createElement('button'); b.className='tab'; b.dataset.k=it[0]; b.textContent=it[2].replace(' (GCT)','').replace(' (OCT)',''); tabs.appendChild(b); });
+    function pz(k){
+      const it = PZ.find(x => x[0]===k);
+      $$('#pz .pz-h').forEach(h => h.classList.toggle('on', h.dataset.k===k));
+      $$('#pzTabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.k===k ? 'true':'false'));
+      $('#pz .pz-fig').classList.add('sel');
+      $('#pzK').textContent = it[1]; $('#pzT').textContent = it[2]; $('#pzD').innerHTML = it[3];
+      const d = $('#pzDetail'); d.classList.toggle('noimg', !it[4] && k!=='state'); d.classList.toggle('www', k==='state'); $$('#pzWww .ww-o').forEach(o=>{o.style.animation='none'; void o.offsetWidth; o.style.animation='';}); if (it[4]){ $('#pzImg').src = it[4]; $('#pzImg').alt = it[2]; }
+      d.style.animation='none'; void d.offsetWidth; d.style.animation='';
+    }
+    $$('#pz .pz-h, #pzTabs .tab').forEach(b => b.addEventListener('click', () => pz(b.dataset.k)));
+    pz('plan');
   }
 
   // ---------- speed / restart controls ----------
