@@ -383,14 +383,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="tldr" style="text-align:left">
     <b class="t">TL;DR</b>
-    <b>APE</b> is a training-free framework that estimates robotic task progress by coordinating three off-the-shelf VLM agents that track gripper motion, object states, and physical interactions. APE extends conventional scalar progress estimation to a <b>structured progress state</b> that identifies <b>when</b> a failure occurs, <b>why</b> it occurs, and <b>where</b> execution should resume. APE improves the success rate of GR00T N1.5 from 24.3% to 41.4% through failure recovery in RoboCasa365 and from 25.0% to 40.0% on a real Franka robot when used as a value function for offline reinforcement learning.
+    <b>APE</b> is a training-free framework that estimates robotic task progress by coordinating three specialized agents powered by off-the-shelf vision-language models (VLMs). APE extends conventional scalar progress estimation to a <b>structured progress state</b> that captures subtask-level progress and identifies <b>when</b> a failure occurs, <b>why</b> it occurs, and <b>where</b> execution should resume. APE improves the success rate of GR00T N1.5 from 24.3% to 41.4% through failure recovery in RoboCasa365 and from 25.0% to 40.0% on a real Franka robot when used as a value function for offline reinforcement learning.
   </div>
 </header>
 
 <!-- ===================== OVERVIEW ===================== -->
 <section id="overview" class="wrap">
   <div class="sec-hd"><span class="sec-num">1</span><div class="sec-tt"><div class="kicker">Overview</div><h2>Progress that says when, why, and where</h2></div></div>
-  <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing estimators judge progress from the overall look of the scene and reduce it to a single number. After an empty grasp, the arm still moves toward the goal, so the estimate keeps rising, and the number alone cannot tell the harness what went wrong.</p>
+  <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing progress estimators typically represent task progress as a single scalar, without explicitly identifying the physical effects underlying task execution. After an empty grasp, the arm still moves toward the goal, so the estimated progress may continue to rise, and the number alone cannot tell the harness what went wrong.</p>
 
   <figure class="ovv">
     <div class="vbox" style="background:#fff;border:1px solid var(--line)"><video id="ovVid" src="assets/video/overview.mp4" poster="assets/poster/overview.jpg" muted playsinline loop autoplay controls preload="metadata"></video></div>
@@ -403,7 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ===================== METHOD ===================== -->
 <section id="method" class="wrap alt">
   <div class="sec-hd"><span class="sec-num">2</span><div class="sec-tt"><div class="kicker">Method</div><h2>Agentic Progress Estimation</h2><p class="sec-sub">Three perspectives, one consistent state</p></div></div>
-  <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE verifies these effects from multiple specialized perspectives, and any deviation from the expected effect becomes the diagnosis.</p>
+  <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE tracks these effects from complementary perspectives and uses deviations from expected task progress to detect and diagnose failures.</p>
 
   <div class="pz" id="pz">
     <div class="pz-fig">
@@ -421,9 +421,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <div class="pz-txt"><div class="pz-k" id="pzK"></div><h4 id="pzT"></h4><p id="pzD"></p></div>
       <div class="pz-img" id="pzImgWrap"><img id="pzImg" alt=""></div>
       <div class="pz-www" id="pzWww">
-        <div class="ww-c"><div class="ww-o"><b>When</b><span>τ<sub>t</sub></span></div><p>Failure timing, the moment the expected physical effect stops appearing.</p></div>
-        <div class="ww-c"><div class="ww-o"><b>Why</b><span>d<sub>t</sub></span></div><p>Failure type, e.g., an empty grasp (never engaged) vs. a drop (engaged, then lost).</p></div>
-        <div class="ww-c"><div class="ww-o"><b>Where</b><span>r<sub>t</sub></span></div><p>Re-entry point, e.g., regrasp vs. re-approach the object.</p></div>
+        <div class="ww-c"><div class="ww-o"><b>When</b><span>τ<sub>t</sub><sup>fail</sup></span></div><p>Estimated timing of the failure.</p></div>
+        <div class="ww-c"><div class="ww-o"><b>Why</b><span>Type</span></div><p>Failure type, e.g., grasp failure or drop.</p></div>
+        <div class="ww-c"><div class="ww-o"><b>Where</b><span>Re-entry</span></div><p>Recovery re-entry point, e.g., regrasping or re-approaching the object.</p></div>
       </div>
     </div>
   </div>
@@ -953,7 +953,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   // ---------- method pipeline explorer ----------
   {
-    const PZ = [["plan", "Step 1", "Pre-execution planning", "From the instruction and the first frame, APE splits the task into subtasks, lists the expected object states of each (with the progress at which each is reached), and picks the best exocentric view for the gripper and for each target.", null], ["gct", "Step 2 · Agent", "Gripper-Centric Tracking (GCT)", "Follows the gripper's motion over time to estimate the active subtask and a continuous within-subtask progress.", "assets/img/agent_gct.webp"], ["oct", "Step 3 · Agent", "Object-Centric Tracking (OCT)", "Compares the initial and current frames and checks the expected states top-down (goal → initial). Because it does not rely on its past answers, it can catch regressions such as drops.", "assets/img/agent_oct.webp"], ["ego", "Step 4 · Agent", "Ego-Centric Verification", "Invoked only when needed, checks from the wrist camera whether the gripper is actually holding the target.", "assets/img/agent_ego.webp"], ["fus", "Step 5", "Coordinated progress fusion", "OCT sets a feasible progress interval, Ego-Centric Verification refines it with engagement evidence, and GCT's estimate is clipped into it. Progress advances only as far as the observed effects support.", "assets/img/fusion_step.webp"], ["state", "Output", "Structured progress state", "The fused evidence becomes the progress of each subtask (0–100), together with when, why, and where execution failed: <i>S<sub>t</sub></i> = (<b>p</b><sub>t</sub>, τ<sub>t</sub>, d<sub>t</sub>, r<sub>t</sub>).", null]];
+    const PZ = [["plan", "Step 1", "Pre-execution planning", "From the task instruction and the initial observation, APE decomposes the task into subtasks, defines gripper-centric steps and expected object states for each subtask, and selects informative exocentric views.", null], ["gct", "Step 2 · Agent", "Gripper-Centric Tracking (GCT)", "Tracks gripper behavior over time to identify the active subtask and estimate its continuous progress.", "assets/img/agent_gct.webp"], ["oct", "Step 3 · Agent", "Object-Centric Tracking (OCT)", "Compares the initial and current observations to identify the current object state. By evaluating object states independently at each query, OCT can detect regressions caused by unsuccessful manipulation.", "assets/img/agent_oct.webp"], ["ego", "Step 4 · Agent", "Ego-Centric Verification", "Invoked when additional evidence is needed, it uses egocentric observations to verify physical interactions between the gripper and the target, such as grasping.", "assets/img/agent_ego.webp"], ["fus", "Step 5", "Coordinated progress fusion", "OCT defines a feasible progress interval, which is refined by Ego-Centric Verification. GCT's continuous progress estimate is then constrained within the refined interval.", "assets/img/fusion_step.webp"], ["state", "Output", "Structured progress state", "The fused evidence yields a structured progress state that captures the active subtask, per-subtask progress, failure timing, and failure diagnosis: <i>S<sub>t</sub></i> = (q<sub>t</sub>, <b>p</b><sub>t</sub>, τ<sub>t</sub><sup>fail</sup>, d<sub>t</sub><sup>fail</sup>). The diagnosis identifies both the failure type and recovery re-entry point.", null]];
     const tabs = $('#pzTabs');
     PZ.forEach(it => { const b=document.createElement('button'); b.className='tab'; b.dataset.k=it[0]; b.textContent=it[2].replace(' (GCT)','').replace(' (OCT)',''); tabs.appendChild(b); });
     function pz(k){
