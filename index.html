@@ -283,7 +283,8 @@ html,html *{cursor:url("assets/img/cursor.png") 4 4,auto!important;cursor:-webki
 
 /* method pipeline explorer */
 .pz{margin-top:22px}
-.pz-fig{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 4px 18px rgba(22,32,44,.05)}
+.pz-fig{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;box-shadow:0 4px 18px rgba(22,32,44,.05)}
+.pz-in{position:relative}
 .pz-fig img{width:100%;display:block}
 .pz-h{position:absolute;border:0;background:transparent;border-radius:14px;padding:0;transition:box-shadow .25s,background .25s}
 .pz-h i{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--ape);color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(44,90,140,.18);animation:pzpulse 2.4s ease-in-out infinite}
@@ -406,15 +407,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE tracks these effects from complementary perspectives and uses deviations from expected task progress to detect and diagnose failures.</p>
 
   <div class="pz" id="pz">
-    <div class="pz-fig">
+    <div class="pz-fig"><div class="pz-in">
       <img src="assets/img/pipeline_a.webp" alt="Overall pipeline of Agentic Progress Estimation (APE)">
-      <button class="pz-h" data-k="plan" style="left:1%;top:14%;width:18.3%;height:84.5%"><i>1</i></button>
-      <button class="pz-h" data-k="gct" style="left:22.9%;top:17.9%;width:16.9%;height:62.7%"><i>2</i></button>
-      <button class="pz-h" data-k="oct" style="left:40.6%;top:17.9%;width:19.1%;height:62.7%"><i>3</i></button>
-      <button class="pz-h" data-k="ego" style="left:60.3%;top:17.9%;width:15.9%;height:62.7%"><i>4</i></button>
-      <button class="pz-h" data-k="fus" style="left:22.7%;top:86.2%;width:53.7%;height:8.9%"><i>5</i></button>
-      <button class="pz-h" data-k="state" style="left:81.2%;top:14%;width:18.3%;height:84.5%"><i>6</i></button>
-    </div>
+      <button class="pz-h" data-k="plan" style="left:1%;top:0.8%;width:18.3%;height:97.5%"><i>1</i></button>
+      <button class="pz-h" data-k="gct" style="left:22.9%;top:5.3%;width:16.9%;height:72.3%"><i>2</i></button>
+      <button class="pz-h" data-k="oct" style="left:40.6%;top:5.3%;width:19.1%;height:72.3%"><i>3</i></button>
+      <button class="pz-h" data-k="ego" style="left:60.3%;top:5.3%;width:15.9%;height:72.3%"><i>4</i></button>
+      <button class="pz-h" data-k="fus" style="left:22.7%;top:84.1%;width:53.7%;height:10.3%"><i>5</i></button>
+      <button class="pz-h" data-k="state" style="left:81.2%;top:0.8%;width:18.3%;height:97.5%"><i>6</i></button>
+    </div></div>
     <p class="pz-hint">Click a part of the pipeline to see what it does.</p>
     <div class="pz-tabs" id="pzTabs"></div>
     <div class="pz-detail" id="pzDetail">
