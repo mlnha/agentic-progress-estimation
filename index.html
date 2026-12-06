@@ -538,7 +538,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ===================== OFFLINE RL ===================== -->
 <section id="offline-rl" class="wrap alt">
   <div class="sec-hd"><span class="sec-num">4</span><div class="sec-tt"><div class="kicker">Application 2</div><h2>Offline Reinforcement Learning</h2><p class="sec-sub">Progress-guided policy learning in simulation and the real world</p></div></div>
-  <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We apply advantage-weighted regression (AWR) with reward-aligned behavior cloning (RA-BC) weights to fine-tune GR00T N1.5 on its own rollouts, so productive chunks receive greater weight and harmful ones are dropped.</p>
+  <p class="lead">Some action chunks in a policy's own rollouts advance the task, while others make no progress or undo previous progress. We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We apply advantage-weighted regression (AWR) with reward-aligned behavior cloning (RA-BC) weights to fine-tune GR00T N1.5 on its own rollouts, so productive chunks receive greater weight and harmful ones are dropped.</p>
 
   <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Simulation Results</h3>
   <div style="width:100%">
@@ -653,7 +653,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </div>
       <div class="qev"><span id="qEvN" class="qev-n">·</span><div><b id="qEvT"></b><div id="qEvD"></div></div></div>
       <div class="qchart"><svg id="qSvg" role="img" aria-label="Progress over time"></svg></div>
-      <div class="qlegend"><span><i class="lg ape"></i>APE</span><span><i class="lg dash"></i>GCT alone</span><span><i class="lg dot"></i>OCT alone</span><span class="muted" style="margin-left:auto" id="qClock"></span></div>
+      <div class="qlegend"><span><i class="lg ape"></i>APE</span><span><i class="lg dash"></i>GCT alone</span><span class="muted" style="margin-left:auto" id="qClock"></span></div>
       <div class="qctl">
         <button class="ctl" id="qPlay">Pause</button>
         <button class="ctl" id="qRate">Speed 0.5×</button>
@@ -766,16 +766,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       states:[['START · 0','Jug on the counter at its original spot?'],['CHANGING','Jug off its spot, lifted or carried?'],['NEAR','Jug at cabinet opening, still carried?'],['GOAL · 100','Jug resting inside the cabinet?']],
       ape:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,46],[12.5,46],[13,0]],
       gct:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,60],[12.5,60],[13,65]],
-      octA:[[6,0],[6.5,0],[7,10],[7.5,15],[8,25],[8.5,30],[9,35],[9.5,40],[10,45],[10.5,50],[11,50],[11.5,55],[12,46],[12.5,46],[13,0]],
       octF:[[8,1],[16,1],[24,1],[32,1],[40,1],[48,1],[56,1],[64,1],[72,1],[80,1],[88,1],[96,1],[104,1],[112,1],[120,1],[128,1],[136,1],[144,1],[152,1],[160,1],[168,0],[176,0],[184,0],[192,0],[200,0],[208,0],[216,0],[224,0],[232,1],[240,1],[248,1],[256,1],[264,0]],
       egoF:[[10,false],[14,false],[180,false],[184,false],[253,false],[257,false]],
       gt:{t:12.4, label:'GT failure'},
-      alarm:{t:13.0, text:'Failure detected (+0.6 s) · Why: empty grasp · Where: regrasp'},
+      alarm:{t:13.0, text:'Failure detected (+0.6 s) · Why: Grasp failure · Where: regrasp'},
       steps:[
-        [8.0,'Approach','The gripper approaches the jug. GCT, the OCT interval and APE all read 25%.'],
+        [8.0,'Approach','The gripper approaches the jug. GCT\'s estimate of 25% lies within the feasible progress interval provided by OCT.'],
         [11.5,'GCT overestimates','The jug is hidden from the OCT camera. GCT keeps rising (55%) as if the jug were being carried.'],
         [12.0,'OCT corrects','The jug is visible again and OCT reports START, so APE clips GCT\'s 60% to the START upper bound: 46%.'],
-        [13.0,'Failure detected','Ego-Centric Verification reports an empty gripper. APE raises a grasp-failure alarm 0.6 s after the GT failure (12.4 s) and resets progress to 0%, while GCT alone still reads 65%.']
+        [13.0,'Failure detected','Ego-Centric Verification identifies an empty grasp. APE raises a grasp-failure alarm 0.6 s after the ground-truth failure and resets the subtask progress to 0%, while GCT still estimates 65%.']
       ]},
     { id:'b', tab:'(b) Bottled water', src:'assets/video/qual/b_bottled_water.mp4', t0:0, t1:3.0, nearFalse:true,
       ins:'"Pick the bottled water from the counter and place it in the cabinet."',
@@ -783,14 +782,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       states:[['START · 0','Bottle on the counter at its original spot?'],['CHANGING','Bottle off its spot, lifted or carried?'],['NEAR','Bottle near the cabinet opening, off its spot?'],['GOAL · 100','Bottle resting inside the cabinet?']],
       ape:[[0,0],[0.5,5],[1,10],[1.5,20],[2,30],[2.5,35],[3,40]],
       gct:[[0,0],[0.5,5],[1,10],[1.5,20],[2,30],[2.5,35],[3,40]],
-      octA:[[0,0],[0.5,5],[1,69],[1.5,69],[2,69],[2.5,69],[3,69.9]],
       octF:[[0,-1],[10,1],[20,3],[30,3],[40,3],[50,3],[60,3]],
       egoF:[[10,false],[14,false],[16,false],[20,false],[24,false],[28,false],[32,false],[36,false],[50,null],[58,false],[62,false]],
       steps:[
         [0.5,'Approach','The gripper moves toward the bottle. The observed object state and grasp evidence are consistent with the GCT estimate of 5%.'],
         [1.0,'OCT error','OCT wrongly reports NEAR while the bottle is still on the counter. Clipping into the NEAR interval alone would jump to 69%.'],
         [2.0,'Bound relaxed','Ego-Centric Verification reports the gripper is not holding the bottle, so APE relaxes the NEAR lower bound and follows GCT (30%).'],
-        [3.0,'Gripper at the bottle','The gripper only now reaches the bottle. APE estimates 40% progress, while using the OCT state alone would suggest approximately 70%.']
+        [3.0,'Gripper at the bottle','The gripper only now reaches the bottle. APE estimates 40% progress despite OCT incorrectly reporting the NEAR state.']
       ]}
   ];
   const qv = $('#qVid'), svg = $('#qSvg');
@@ -826,7 +824,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     cur.steps.forEach((s,k) => g += '<text x="'+X(s[0])+'" y="'+(H-8)+'" font-size="11" fill="#7a8592" text-anchor="middle">'+s[0].toFixed(1)+'s</text>');
     if (cur.gt && t >= cur.gt.t) g += '<line x1="'+X(cur.gt.t)+'" x2="'+X(cur.gt.t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#9aa6b3" stroke-dasharray="3 3"/><text x="'+(X(cur.gt.t)-4)+'" y="'+(T+12)+'" font-size="11" fill="#7a8592" text-anchor="end">'+cur.gt.label+'</text>';
     g += '<path d="'+path(cur.gct, t)+'" fill="none" stroke="#7fa6cf" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>';
-    g += '<path d="'+path(cur.octA, t)+'" fill="none" stroke="#2bb3e6" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/>';
     g += '<path d="'+path(cur.ape, t)+'" fill="none" stroke="#2c5a8c" stroke-width="3" stroke-linejoin="round"/>';
     cur.steps.forEach((s,k) => { if (t >= s[0]) { const x=X(s[0]), y=Y(interp(cur.ape, s[0])); g += '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#1f3d61"/><text x="'+x+'" y="'+(y+4)+'" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">'+(k+1)+'</text>'; } });
     g += '<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#16202c" stroke-opacity=".35"/>';
@@ -836,11 +833,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     const f = Math.round(t*20);
     const ape = interp(cur.ape, t), gct = interp(cur.gct, t);
     let ob = null; for (const [k,v] of cur.octF) if (k <= f) ob = v;
-    const oct = (ob===null || ob<0) ? '–' : (cur.nearFalse && ob===3 ? 'NEAR (incorrect, annotated)' : OCTN[ob]);
+    const oct = (ob===null || ob<0) ? '–' : OCTN[ob];
     let eg = null; for (const [k,v] of cur.egoF) if (k <= f) eg = [k,v];
     const ego = (eg && f - eg[0] <= 10 && eg[1] !== null) ? (eg[1] ? 'Holding' : 'Not holding') : '–';
     $('#rG').textContent = Math.round(gct)+'%'; $('#rA').textContent = Math.round(ape)+'%';
-    $('#rO').textContent = oct; $('#rO').classList.toggle('flash', /false|Hidden/.test(oct));
+    $('#rO').textContent = oct; $('#rO').classList.toggle('flash', (cur.nearFalse && ob===3) || oct==='Hidden');
     $('#rE').textContent = ego; $('#rE').classList.toggle('flash', ego==='Not holding');
     const oi = (ob>=1 && ob<=4) ? ob-1 : -1;
     $$('#qStates li').forEach((li,k) => { const bad = !!cur.nearFalse && k===2 && oi===2; li.classList.toggle('bad', bad); li.classList.toggle('on', oi===k && !bad); });
