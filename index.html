@@ -795,6 +795,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   let cur = null, lastStep = -2;
   const interp = (pts, t) => { if (t <= pts[0][0]) return pts[0][1]; for (let i=1;i<pts.length;i++){ if (t <= pts[i][0]){ const [a,va]=pts[i-1],[b,vb]=pts[i]; return va + (vb-va)*(t-a)/(b-a);} } return pts[pts.length-1][1]; };
   const stepVal = (arr, t) => { let v = arr[0][1]; for (const [k,x] of arr) if (t >= k) v = x; return v; };
+  const qBlob = {};   // whole clip in memory, so seeking works even where the server ignores range requests
   function qSelect(i){
     cur = QX[i]; lastStep = -2;
     $$('.tab', $('#qTabs')).forEach((b,j) => b.setAttribute('aria-selected', i===j ? 'true':'false'));
@@ -802,7 +803,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     $('#qStates').innerHTML = cur.states.map(s => '<li><b>'+s[0]+'</b>'+s[1]+'</li>').join('');
     $('#qSteps').innerHTML = cur.steps.map((s,k) => '<button data-k="'+k+'" title="'+s[1]+'">'+(k+1)+'</button>').join('');
     $$('#qSteps button').forEach(b => b.addEventListener('click', () => { qv.pause(); qv.currentTime = Math.min(qv.duration||99, cur.steps[+b.dataset.k][0] - cur.t0 + 0.02); }));
-    qv.src = cur.src; qv.load();
+    const want = cur.src;
+    const setSrc = u => { if (cur.src !== want) return; qv.src = u; qv.load(); };
+    if (qBlob[want]) setSrc(qBlob[want]);
+    else fetch(want).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { qBlob[want] = URL.createObjectURL(b); setSrc(qBlob[want]); }).catch(() => setSrc(want));
     qv.addEventListener('loadedmetadata', () => { qv.playbackRate = qRate; const p=qv.play(); if(p) p.catch(()=>{}); }, {once:true});
   }
   QX.forEach((x,i) => { const b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.textContent=x.tab; b.addEventListener('click',()=>qSelect(i)); $('#qTabs').appendChild(b); });
