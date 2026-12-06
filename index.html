@@ -391,11 +391,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ===================== OVERVIEW ===================== -->
 <section id="overview" class="wrap">
   <div class="sec-hd"><span class="sec-num">1</span><div class="sec-tt"><div class="kicker">Overview</div><h2>Progress that says when, why, and where</h2></div></div>
-  <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing progress estimators typically represent task progress as a single scalar, without explicitly identifying the physical effects underlying task execution. After an empty grasp, the arm still moves toward the goal, so the estimated progress may continue to rise, and the number alone cannot tell the harness what went wrong.</p>
+  <p class="lead">Agentic harnesses wrap a robot foundation model with an external progress estimator and intervene when execution fails. Existing progress estimators typically represent task progress as a single scalar. However, this scalar alone cannot tell the harness what went wrong or where execution should resume. To address this limitation, we propose APE, a training-free agentic framework that extends scalar progress estimation to a structured progress state through the coordinated use of multiple visual perspectives.</p>
 
   <figure class="ovv">
     <div class="vbox" style="background:#fff;border:1px solid var(--line)"><video id="ovVid" src="assets/video/overview.mp4" poster="assets/poster/overview.jpg" muted playsinline loop autoplay controls preload="metadata"></video></div>
-    <figcaption><b>Overview video.</b> The problem, how APE works, and its two applications: failure recovery and offline reinforcement learning.</figcaption>
+    <figcaption><b>Overview of APE.</b> An introduction to our motivation, framework, and applications in failure recovery and progress-guided policy learning.</figcaption>
   </figure>
 
 
