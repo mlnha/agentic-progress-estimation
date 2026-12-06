@@ -942,7 +942,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       $$('#pzTabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.k===k ? 'true':'false'));
       $('#pz .pz-fig').classList.add('sel');
       $('#pzK').textContent = it[1]; $('#pzT').textContent = it[2]; $('#pzD').innerHTML = it[3];
-      const d = $('#pzDetail'); d.classList.toggle('noimg', !it[4] && k!=='state'); d.classList.toggle('www', k==='state'); d.classList.toggle('wide', k==='fus'); $$('#pzWww .ww-o').forEach(o=>{o.style.animation='none'; void o.offsetWidth; o.style.animation='';}); if (it[4]){ $('#pzImg').src = it[4]; $('#pzImg').alt = it[2]; }
+      const d = $('#pzDetail'); d.classList.toggle('noimg', !it[4] && k!=='state'); d.classList.toggle('www', k==='state'); $$('#pzWww .ww-o').forEach(o=>{o.style.animation='none'; void o.offsetWidth; o.style.animation='';}); if (it[4]){ $('#pzImg').src = it[4]; $('#pzImg').alt = it[2]; }
       d.style.animation='none'; void d.offsetWidth; d.style.animation='';
     }
     $$('#pz .pz-h, #pzTabs .tab').forEach(b => b.addEventListener('click', () => pz(b.dataset.k)));
