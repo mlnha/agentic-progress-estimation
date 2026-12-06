@@ -540,31 +540,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sec-hd"><span class="sec-num">4</span><div class="sec-tt"><div class="kicker">Application 2</div><h2>Offline Reinforcement Learning</h2><p class="sec-sub">Progress-guided policy learning in simulation and the real world</p></div></div>
   <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We fine-tune GR00T N1.5 on its own rollouts with reward-aligned behavior cloning (RA-BC) weights, so productive chunks count more and harmful ones are dropped.</p>
 
-  <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Simulation</h3>
+  <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Simulation Results</h3>
   <div style="max-width:620px">
     <div class="bars" data-bars data-cap="80">
       <div class="bar-g"><div class="gt">RoboCasa365 PnP · success rate (%) over 200 scenes</div>
         <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="50.5"></span></span><span class="v">50.5</span></div>
         <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="59.5"></span></span><span class="v">59.5</span></div>
         <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="63.5"></span></span><span class="v">63.5</span></div>
-        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="69.0"></span></span><span class="v">69.0</span></div>
+        <div class="bar ours"><span class="nm">RA-BC w/ APE (Ours)</span><span class="tr"><span class="fl" data-v="69.0"></span></span><span class="v">69.0</span></div>
       </div>
       <p class="tcap">All conditions use the same rollouts and training configuration and differ only in per-chunk sample weights. Robometer-4B is trained on large-scale robot trajectories; APE requires no robot-specific progress supervision or additional training.</p>
     </div>
   </div>
 
-  <h3 class="sub-hd" id="real-robot" style="margin-top:48px"><span>4.2</span> Real robot</h3>
-  <p class="lead">A Franka Emika Panda with a Robotiq 2F-85 gripper, observed by two fixed exocentric ZED cameras and one wrist-mounted ZED camera. Task: <i>"Pick up the doll / black box and place it in the white basket."</i></p>
-  <div class="two" style="align-items:start;margin-top:16px">
-    <div class="bars" data-bars data-cap="80">
-      <div class="bar-g"><div class="gt">Franka · avg. success rate (%) of doll &amp; box (30 trials each)</div>
-        <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="25.0"></span></span><span class="v">25.0</span></div>
-        <div class="bar"><span class="nm">BC</span><span class="tr"><span class="fl" data-v="26.7"></span></span><span class="v">26.7</span></div>
-        <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="23.3"></span></span><span class="v">23.3</span></div>
-        <div class="bar ours"><span class="nm">RA-BC w/ APE</span><span class="tr"><span class="fl" data-v="40.0"></span></span><span class="v">40.0</span></div>
-      </div>
-    </div>
-    <div>
+  <h3 class="sub-hd" id="real-robot" style="margin-top:48px"><span>4.2</span> Real-world Results</h3>
+  <div style="max-width:720px;margin:18px 0 0;padding:16px 20px;background:var(--soft2);border-radius:10px;border-left:4px solid var(--ape)">
+    <div style="font-size:13px;color:var(--ink2);font-weight:600">Average task success rate</div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(23px,4vw,32px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5"><span style="color:var(--ink2)">25.0%</span><span style="color:var(--ink3)">→</span><span style="color:var(--ape)">40.0%</span><span class="pill ok" style="margin-left:auto">+15.0 pp</span></div>
+    <div style="font-size:13.5px;color:var(--ink2)">Base policy → RA-BC w/ APE</div>
+  </div>
+  <div style="max-width:720px;margin-top:16px">
       <div class="tw"><table>
         <thead><tr><th rowspan="2">Object</th><th rowspan="2">Base</th><th rowspan="2">BC</th><th colspan="2">RA-BC w/</th></tr><tr><th>Robometer</th><th>APE</th></tr></thead>
         <tbody>
@@ -574,10 +569,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         </tbody>
       </table></div>
       <p class="tcap"><b>Offline RL with GR00T N1.5 on a real Franka robot.</b> Success rate (%) over 30 trials per object.</p>
-    </div>
   </div>
 
-  <h4 style="margin:30px 0 4px;font-size:17px">Sample rollouts</h4>
+  <h4 style="margin:30px 0 4px;font-size:17px">Real-world Rollouts</h4>
+  <p class="lead">A Franka Emika Panda with a Robotiq 2F-85 gripper, observed by two fixed exocentric ZED cameras and one wrist-mounted ZED camera. Task: <i>"Pick up the doll / black box and place it in the white basket."</i></p>
   <div style="margin-top:18px">
     <span class="seg-lbl">Policy</span>
     <div class="seg" id="segMethod" role="group" aria-label="Policy">
@@ -593,7 +588,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <button class="ctl" id="realRestart" style="vertical-align:top;margin-top:4px">Restart all</button>
   </div>
-  <div class="realgrid" id="realGrid" style="margin-top:12px"></div>
   <div class="realgrid" id="realGrid" style="margin-top:12px"></div>
     <p class="tcap" style="margin-top:10px">Each clip: exocentric 1 | exocentric 2 | wrist, real time (10 fps). These are sample episodes (two successes and two failures per policy and object), not a ranking; success rates over 30 trials per object are in the table above.</p>
 </section>
