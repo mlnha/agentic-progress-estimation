@@ -541,7 +541,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We fine-tune GR00T N1.5 on its own rollouts with reward-aligned behavior cloning (RA-BC) weights, so productive chunks count more and harmful ones are dropped.</p>
 
   <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Simulation Results</h3>
-  <div style="max-width:620px">
+  <div style="width:100%">
     <div class="bars" data-bars data-cap="80">
       <div class="bar-g"><div class="gt">RoboCasa365 PnP · success rate (%) over 200 scenes</div>
         <div class="bar"><span class="nm">Base policy</span><span class="tr"><span class="fl" data-v="50.5"></span></span><span class="v">50.5</span></div>
@@ -554,12 +554,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 
   <h3 class="sub-hd" id="real-robot" style="margin-top:48px"><span>4.2</span> Real-world Results</h3>
-  <div style="max-width:720px;margin:18px 0 0;padding:16px 20px;background:var(--soft2);border-radius:10px;border-left:4px solid var(--ape)">
+  <div style="width:100%;margin:18px 0 0;padding:16px 20px;background:var(--soft2);border-radius:10px;border-left:4px solid var(--ape)">
     <div style="font-size:13px;color:var(--ink2);font-weight:600">Average task success rate</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(23px,4vw,32px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5"><span style="color:var(--ink2)">25.0%</span><span style="color:var(--ink3)">→</span><span style="color:var(--ape)">40.0%</span><span class="pill ok" style="margin-left:auto">+15.0 pp</span></div>
     <div style="font-size:13.5px;color:var(--ink2)">Base policy → RA-BC w/ APE</div>
   </div>
-  <div style="max-width:720px;margin-top:16px">
+  <div style="width:100%;margin-top:16px">
       <div class="tw"><table>
         <thead><tr><th rowspan="2">Object</th><th rowspan="2">Base</th><th rowspan="2">BC</th><th colspan="2">RA-BC w/</th></tr><tr><th>Robometer</th><th>APE</th></tr></thead>
         <tbody>
