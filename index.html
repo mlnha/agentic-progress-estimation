@@ -381,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   <div class="tldr" style="text-align:left">
     <b class="t">TL;DR</b>
-    <b>APE</b> is a training-free framework that estimates robotic task progress by coordinating three specialized agents powered by off-the-shelf vision-language models (VLMs). APE extends conventional scalar progress estimation to a <b>structured progress state</b> that captures subtask-level progress and identifies <b>when</b> a failure occurs, <b>why</b> it occurs, and <b>where</b> execution should resume. APE improves the success rate of GR00T N1.5 from 24.3% to 41.4% through failure recovery in RoboCasa365 and from 25.0% to 40.0% on a real Franka robot when used as a value function for offline reinforcement learning.
+    <b>APE</b> is a training-free framework that estimates robotic task progress by coordinating three specialized agents powered by off-the-shelf vision-language models (VLMs). APE extends conventional scalar progress estimation to a <b>structured progress state</b> that captures subtask-level progress and identifies <b>when</b> a failure occurs, <b>why</b> it occurs, and <b>where</b> execution should resume. APE improves the success rate of GR00T N1.5 from 24.3% to 41.4% on a pick-and-place task in RoboCasa365 through failure recovery and from 25.0% to 40.0% on a real Franka robot when used as a value function for offline reinforcement learning.
   </div>
 </header>
 
@@ -401,7 +401,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ===================== METHOD ===================== -->
 <section id="method" class="wrap alt">
   <div class="sec-hd"><span class="sec-num">2</span><div class="sec-tt"><div class="kicker">Method</div><h2>Agentic Progress Estimation</h2><p class="sec-sub">Three perspectives, one consistent state</p></div></div>
-  <p class="lead">A task advances through physical effects: the gripper contacts the target and changes its state. APE tracks these effects from complementary perspectives and uses deviations from expected task progress to detect and diagnose failures.</p>
+  <p class="lead">Accurate progress estimation requires verifying the physical effects of robot motion. APE tracks these effects from complementary perspectives and uses deviations from expected task progress to detect and diagnose failures.</p>
 
   <div class="pz" id="pz">
     <div class="pz-fig"><div class="pz-in">
@@ -452,20 +452,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <div class="fd-path" data-p="no"><span class="fd-a">No</span><div class="fd-o"><i>Why</i><b>Grasp failure</b></div><div class="fd-o"><i>Where</i><b>Regrasp</b></div></div>
           <div class="fd-path" data-p="yes"><span class="fd-a">Yes</span><div class="fd-o"><i>Why</i><b>Drop</b></div><div class="fd-o"><i>Where</i><b>Re-approach the object</b></div></div>
         </div>
-        <p class="tcap" style="text-align:center;margin-top:10px">The illustrated re-entry points are examples; the actual re-entry point depends on the failure type and the post-failure object state.</p>
+        <p class="tcap" style="text-align:center;margin-top:10px">APE determines the failure type and recovery re-entry point based on the history of physical engagement with the target.</p>
       </div>
     </div>
   </div>
 
   <h3 class="sub-hd" style="margin-top:48px"><span>3.2</span> Recovery skill library</h3>
-  <p style="font-size:15.5px;color:var(--ink2);margin-top:4px">Given the failed subtask and target object from APE, pre-defined rule-based skills (no language model calls) perceive, grasp, and place the object or operate articulated parts, then hand control back to the frozen policy. Tap a bubble to see what it does.</p>
+  <p style="font-size:15.5px;color:var(--ink2);margin-top:4px">Given the failed subtask and target object from APE, pre-defined rule-based skills (no language model calls) perceive, grasp, and place the object or operate articulated parts, then hand control back to the frozen policy. Select a skill to explore its role.</p>
   <div class="skl" id="skl">
     <button class="sk-pill sk-in" data-k="in"><svg viewBox="0 0 24 24"><path d="M3 19 L9 6 L14 14 L17 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="12.5" r="2.4" fill="currentColor"/></svg>APE failure alarm</button>
     <div class="sk-flow"></div>
     <div class="sk-groups">
       <div class="sk-g" style="--d:0s;--c:#1f4e86;--bg:#e6eef8"><div class="sk-gt">Perceive</div><div class="sk-row">
         <button class="sk-b" data-k="locate"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14.5 14.5 L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Locate</span></button>
-        <button class="sk-b" data-k="reach"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Reach?</span></button>
+        <button class="sk-b" data-k="reach"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Reachability</span></button>
       </div></div>
       <div class="sk-g" style="--d:-1.1s;--c:#2c5a8c;--bg:#eaf1fa"><div class="sk-gt">Grasp</div><div class="sk-row">
         <button class="sk-b" data-k="approach"><svg viewBox="0 0 24 24"><path d="M5 9V6h14v3M7 6v6M17 6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 11v8M9 16l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Approach</span></button>
@@ -524,12 +524,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <div class="bar ours"><span class="nm">+ APE (Ours)</span><span class="tr"><span class="fl" data-v="15.0"></span></span><span class="v">15.0</span></div>
         </div>
       </div>
-      <p class="tcap"><b>Failure recovery.</b> End-to-end task success of GR00T N1.5 with failure-triggered recovery interventions. On PnP, APE adds <b>+17.1 pp</b>, about 3× the gain of the strongest baseline.</p>
+      <p class="tcap"><b>Failure recovery.</b> End-to-end task success of GR00T N1.5 with a single recovery intervention triggered by each method's first failure alarm. On PnP, APE adds <b>+17.1 pp</b>, about 3× the gain of the strongest baseline.</p>
     </div>
   </div>
 
   <h3 class="sub-hd" style="margin-top:48px"><span>3.4</span> GR00T N1.5 alone vs. APE</h3>
-  <p style="font-size:15.5px;color:var(--ink2)">Same scene, same policy seed. Both branches start from the same stuck point; on the right, APE detects the failure, diagnoses it, and triggers recovery. Each panel shows the right exocentric camera and the wrist camera. RoboCasa365 <code>PickPlaceCounterToCabinet</code>.</p>
+  <p style="font-size:15.5px;color:var(--ink2)">Both branches share the same execution history before intervention and use the same policy noise afterward. On the right, APE detects and diagnoses the failure, then triggers recovery. Each panel shows the right exocentric camera and the wrist camera. RoboCasa365 <code>PickPlaceCounterToCabinet</code>.</p>
   <div class="tabs" role="tablist" id="recTabs"></div>
   <div class="vbox"><video id="recVid" muted playsinline loop autoplay preload="metadata"></video></div>
   <div class="vmeta"><span id="recInfo"></span><span style="margin-left:auto"><button class="ctl" data-rate="recVid">Speed 1×</button> <button class="ctl" data-restart="recVid">Restart</button></span></div>
@@ -538,7 +538,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <!-- ===================== OFFLINE RL ===================== -->
 <section id="offline-rl" class="wrap alt">
   <div class="sec-hd"><span class="sec-num">4</span><div class="sec-tt"><div class="kicker">Application 2</div><h2>Offline Reinforcement Learning</h2><p class="sec-sub">Progress-guided policy learning in simulation and the real world</p></div></div>
-  <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We fine-tune GR00T N1.5 on its own rollouts with reward-aligned behavior cloning (RA-BC) weights, so productive chunks count more and harmful ones are dropped.</p>
+  <p class="lead">Some action chunks in a policy's own rollouts move the task forward (grasping, transporting), others do nothing (an empty grasp) or undo progress (a drop). We use APE's estimated progress as a value signal and approximate the advantage of each action chunk by its change in progress, <i>A<sub>t</sub></i> = (<i>P</i><sub>t+H</sub> − <i>P<sub>t</sub></i>)/100. We apply advantage-weighted regression (AWR) with reward-aligned behavior cloning (RA-BC) weights to fine-tune GR00T N1.5 on its own rollouts, so productive chunks receive greater weight and harmful ones are dropped.</p>
 
   <h3 class="sub-hd" style="margin-top:30px"><span>4.1</span> Simulation Results</h3>
   <div style="width:100%">
@@ -549,7 +549,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <div class="bar"><span class="nm">RA-BC w/ Robometer</span><span class="tr"><span class="fl" data-v="63.5"></span></span><span class="v">63.5</span></div>
         <div class="bar ours"><span class="nm">RA-BC w/ APE (Ours)</span><span class="tr"><span class="fl" data-v="69.0"></span></span><span class="v">69.0</span></div>
       </div>
-      <p class="tcap">All conditions use the same rollouts and training configuration and differ only in per-chunk sample weights. Robometer-4B is trained on large-scale robot trajectories; APE requires no robot-specific progress supervision or additional training.</p>
+      <p class="tcap">All fine-tuning methods use the same rollouts and training configuration, differing only in per-chunk sample weights. Robometer-4B is trained on large-scale robot trajectories; APE requires no robot-specific progress supervision or additional training.</p>
     </div>
   </div>
 
@@ -589,7 +589,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <button class="ctl" id="realRestart" style="vertical-align:top;margin-top:4px">Restart all</button>
   </div>
   <div class="realgrid" id="realGrid" style="margin-top:12px"></div>
-    <p class="tcap" style="margin-top:10px">Each clip: exocentric 1 | exocentric 2 | wrist, real time (10 fps). These are sample episodes (two successes and two failures per policy and object), not a ranking; success rates over 30 trials per object are in the table above.</p>
+    <p class="tcap" style="margin-top:10px">Each clip shows two exocentric views and one wrist view at 10 fps. We present two successful and two unsuccessful rollouts for each policy and object. Quantitative results over 30 trials per object are reported above.</p>
 </section>
 
 <!-- ===================== PROGRESS ===================== -->
@@ -623,7 +623,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <tr class="ours"><td>APE (Ours)</td><td>✓</td><td>9.2</td><td>8.6</td><td>10.2</td></tr>
         </tbody>
       </table></div>
-      <p class="tcap"><b>Progress estimation.</b> Mean absolute error vs. ground-truth progress (0–100) on RoboCasa365. APE is the most accurate on every task without any task-specific training.</p>
+      <p class="tcap"><b>Progress estimation.</b> Mean absolute error vs. ground-truth progress (0–100) on RoboCasa365. APE achieves the lowest MAE across all three evaluated tasks without task-specific training.</p>
     </div>
   </div>
 </section>
@@ -865,10 +865,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   const SK = {
     in:['APE failure alarm','APE passes the failed subtask and the target object name to the recovery skills.'],
     locate:['Perceive · Locate','Segments the named object with SAM3 and uses depth to estimate its 3D position and size.'],
-    reach:['Perceive · Reach?','Checks for a feasible grasp; if the object is not found or none is feasible, control returns to the policy.'],
+    reach:['Perceive · Reachability','Checks for a feasible grasp; if the object is not found or none is feasible, control returns to the policy.'],
     approach:['Grasp · Approach','Moves along a straight path, slows down near the object, and stops if motion stalls.'],
-    grasp:['Grasp · Grasp','Verifies the grasp with finger width and the wrist view; after an empty grasp, re-localizes the object from above.'],
-    cabinet:['Place · Place object','Moves the object to the target region and releases it, then verifies placement with segmentation.'],
+    grasp:['Grasp · Grasp','Verifies the grasp using gripper aperture and egocentric observations; after an empty grasp, re-localizes the object from above.'],
+    cabinet:['Place · Object placement','Moves the object to the target region and releases it, then verifies placement with segmentation.'],
     push:['Place · Push in','If placement is incomplete, executes an additional pushing motion to move the object into the target region.'],
     door:['Articulate · Close door','Operates the target part, such as a cabinet door, until its goal state is reached.'],
     faucet:['Articulate · Faucet on','Operates a handle, such as a faucet, until its goal state is reached.'],
@@ -904,7 +904,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           g += '<g class="fade" style="--dl:1.5s"><line x1="235" y1="60" x2="235" y2="140" stroke="#2c5a8c" stroke-dasharray="3 4"/><rect x="250" y="112" width="112" height="22" rx="11" fill="#fff" stroke="#9aa6b3"/><text x="306" y="127" font-size="11.5" font-weight="700" fill="#46525f" text-anchor="middle">NOT HOLDING</text></g>';
           return g; })() },
       drop: { engaged:true, al:'2.3s',
-        desc:'<b>Progress drop.</b> The estimate falls sharply, here from 70 to 35 as the object falls back onto the counter. A sharp decrease from the maximum progress reached during an attempt, or OCT observing a return to the initial state after lift, can trigger an alarm.',
+        desc:'<b>Progress drop.</b> The estimate falls sharply, here from 70 to 35 as the object falls back onto the counter. A sharp regression in the GCT progress estimate or a return to the initial object state after lifting can trigger a failure alarm.',
         svg: AX + '<text x="34" y="30" font-size="11" fill="#7a8592" text-anchor="end">100</text><text x="34" y="138" font-size="11" fill="#7a8592" text-anchor="end">0</text>'
           + '<path class="draw" style="--len:440;--dur:2.2s" d="M45 136 L95 120 L140 96 L180 70 L215 52 L240 52 L262 97 L300 96 L380 90" fill="none" stroke="#2c5a8c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
           + '<g class="fade" style="--dl:1.2s"><path d="M200 82 H300" stroke="#9aa6b3" stroke-dasharray="4 4"/><text x="305" y="78" font-size="11" fill="#7a8592">max − 25</text></g>'
@@ -930,7 +930,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   // ---------- method pipeline explorer ----------
   {
-    const PZ = [["plan", "Step 1", "Pre-execution planning", "From the task instruction and the initial observation, APE decomposes the task into subtasks, defines gripper-centric steps and expected object states for each subtask, and selects informative exocentric views.", null], ["gct", "Step 2 · Agent", "Gripper-Centric Tracking (GCT)", "Tracks gripper behavior over time to identify the active subtask and estimate its continuous progress.", "assets/img/agent_gct.webp"], ["oct", "Step 3 · Agent", "Object-Centric Tracking (OCT)", "Compares the initial and current observations to identify the current object state. By evaluating object states independently at each query, OCT can detect regressions caused by unsuccessful manipulation.", "assets/img/agent_oct.webp"], ["ego", "Step 4 · Agent", "Ego-Centric Verification", "Invoked when additional evidence is needed, it uses egocentric observations to verify physical interactions between the gripper and the target, such as grasping.", "assets/img/agent_ego.webp"], ["fus", "Step 5", "Coordinated progress fusion", "OCT defines a feasible progress interval, which is refined by Ego-Centric Verification. GCT's continuous progress estimate is then constrained within the refined interval.", "assets/img/fusion_step.webp"], ["state", "Output", "Structured progress state", "The fused evidence yields a structured progress state that captures per-subtask progress (0–100), failure timing (When), failure type (Why), and recovery re-entry point (Where): <i>S<sub>t</sub></i> = (<b>p</b><sub>t</sub>, τ<sub>t</sub>, d<sub>t</sub>, r<sub>t</sub>).", null]];
+    const PZ = [["plan", "Step 1", "Pre-execution planning", "From the task instruction and the initial observation, APE decomposes the task into subtasks, defines expected object states and their corresponding progress values, and selects informative exocentric views.", null], ["gct", "Step 2 · Agent", "Gripper-Centric Tracking (GCT)", "Tracks gripper behavior over time to identify the active subtask and estimate its continuous progress.", "assets/img/agent_gct.webp"], ["oct", "Step 3 · Agent", "Object-Centric Tracking (OCT)", "Compares the initial and current observations to identify the current object state. By evaluating object states independently at each query, OCT can detect regressions caused by unsuccessful manipulation.", "assets/img/agent_oct.webp"], ["ego", "Step 4 · Agent", "Ego-Centric Verification", "Invoked when additional evidence is needed, it uses egocentric observations to verify physical interactions between the gripper and the target, such as grasping.", "assets/img/agent_ego.webp"], ["fus", "Step 5", "Coordinated progress fusion", "OCT defines a feasible progress interval and verifies subtask completion. Ego-Centric Verification refines the interval using physical engagement evidence, and GCT's continuous progress estimate is constrained within the refined interval.", "assets/img/fusion_step.webp"], ["state", "Output", "Structured progress state", "The fused evidence yields a structured progress state that captures per-subtask progress (0–100), failure timing (When), failure type (Why), and recovery re-entry point (Where): <i>S<sub>t</sub></i> = (<b>p</b><sub>t</sub>, τ<sub>t</sub>, d<sub>t</sub>, r<sub>t</sub>).", null]];
     const tabs = $('#pzTabs');
     PZ.forEach(it => { const b=document.createElement('button'); b.className='tab'; b.dataset.k=it[0]; b.textContent=it[2].replace(' (GCT)','').replace(' (OCT)',''); tabs.appendChild(b); });
     function pz(k){
