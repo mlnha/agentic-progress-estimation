@@ -742,7 +742,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     [['success',0],['success',1],['failure',0],['failure',1]].forEach(([o,e]) => {
       const c = document.createElement('div'); c.className = 'cell';
       const ok = o === 'success';
-      c.innerHTML = '<div class="hd"><span class="pill '+(ok?'ok':'bad')+'">'+(ok?'SUCCESS':'FAILURE')+'</span> episode '+(e+1)+'</div>' +
+      c.innerHTML = '<div class="hd"><span class="pill '+(ok?'ok':'bad')+'">'+(ok?'SUCCESS':'FAILURE')+'</span></div>' +
         '<div class="vbox"><video muted playsinline loop autoplay preload="metadata" src="assets/video/real/'+state.m+'_'+state.t+'_'+o+e+'.mp4"></video></div>';
       grid.appendChild(c);
     });
